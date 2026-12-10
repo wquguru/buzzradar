@@ -14,6 +14,7 @@ describe("glyphFor", () => {
     expect(glyphFor("", "AI 创作")).toBe("sparkles");
     expect(glyphFor("", "加密货币")).toBe("coin");
     expect(glyphFor("", "随便看看")).toBe("flame");
+    expect(glyphFor("", "FDE 前线部署")).toBe("briefcase");
   });
 
   it("has a label and at least one stroke for every glyph", () => {

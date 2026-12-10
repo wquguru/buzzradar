@@ -74,7 +74,7 @@ func TestHealthAndHeaders(t *testing.T) {
 func TestOverview(t *testing.T) {
 	h := newHarness(t, true)
 	o := decode[overviewOut](t, h.do("GET", "/api/overview", "", ""))
-	if len(o.Radars) != 3 || o.Ready || !o.AdminOn || o.Totals.Topics == 0 || o.SpendMicro <= 0 || o.BudgetMicro != 3_000_000 {
+	if len(o.Radars) != 4 || o.Ready || !o.AdminOn || o.Totals.Topics == 0 || o.SpendMicro <= 0 || o.BudgetMicro != 3_000_000 {
 		t.Fatalf("overview = %+v", o)
 	}
 	for _, r := range o.Radars {
@@ -87,7 +87,7 @@ func TestOverview(t *testing.T) {
 func TestBoard(t *testing.T) {
 	h := newHarness(t, true)
 	b := decode[boardOut](t, h.do("GET", "/api/board", "", ""))
-	if len(b.Topics) != 13 || b.Topics[0].Score != 100 || b.UpdatedAt == 0 || b.Kinds["all"] != 13 || b.LastScan == nil {
+	if len(b.Topics) != 16 || b.Topics[0].Score != 100 || b.UpdatedAt == 0 || b.Kinds["all"] != 16 || b.LastScan == nil {
 		t.Fatalf("board = %d topics, kinds %v", len(b.Topics), b.Kinds)
 	}
 	seen := map[model.Momentum]bool{}
@@ -111,7 +111,7 @@ func TestBoard(t *testing.T) {
 			t.Fatalf("kind filter leaked %s", tp.Kind)
 		}
 	}
-	if works.Kinds["all"] != 13 || len(works.Topics) != works.Kinds["work"] {
+	if works.Kinds["all"] != 16 || len(works.Topics) != works.Kinds["work"] {
 		t.Fatalf("kind counts = %v, topics %d", works.Kinds, len(works.Topics))
 	}
 	one := decode[boardOut](t, h.do("GET", "/api/board?radar=ai-coding", "", ""))

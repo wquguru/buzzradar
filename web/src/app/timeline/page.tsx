@@ -127,7 +127,32 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
                 const live = now - b.lastSeen < ACTIVE_MS;
                 return (
                   <li key={b.id} className="border-b border-line last:border-b-0">
-                    <Link href={`/t/${b.id}`} className="grid gap-x-4 gap-y-2 px-5 py-4 transition-colors hover:bg-raised md:grid-cols-[minmax(0,1fr)_120px_150px_90px_220px] md:items-center">
+                    <Link href={`/t/${b.id}`} className="block px-4 py-4 transition-colors active:bg-raised md:hidden">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="text-[15px] font-medium leading-snug text-ink">{b.title}</div>
+                          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted">
+                            <RadarIcon name={b.radarName} color={b.radarColor} icon={b.radarIcon} size="xs" />
+                            {b.radarName}
+                            <span aria-hidden>·</span>
+                            <span className="tabular">{clock(b.firstSeen)} 出现</span>
+                            <span aria-hidden>·</span>
+                            <span className="tabular">持续 {lasted(b)}</span>
+                          </div>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <div className="text-xl font-semibold leading-6 text-ink tabular">{b.score}</div>
+                          <div className="text-[11px] text-muted tabular">{b.posts} 帖</div>
+                        </div>
+                      </div>
+                      <div className="mt-2.5 flex items-center justify-between gap-3">
+                        <span className={clsx("inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium", live ? "bg-up-soft text-up" : "bg-raised text-muted")}>
+                          {live ? "↗ 还在热" : `已冷却 · ${ago(b.lastSeen, now)}`}
+                        </span>
+                        <PlatformChips counts={b.platforms} />
+                      </div>
+                    </Link>
+                    <Link href={`/t/${b.id}`} className="hidden gap-x-4 gap-y-2 px-5 py-4 transition-colors hover:bg-raised md:grid md:grid-cols-[minmax(0,1fr)_120px_150px_90px_220px] md:items-center">
                       <div className="min-w-0">
                         <div className="text-[16px] font-medium leading-snug text-ink">{b.title}</div>
                         <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">

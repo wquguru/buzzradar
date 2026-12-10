@@ -51,6 +51,9 @@ var fixtures = []fixture{
 	{"ai-coding", "独立开发者 48 小时做出记账 App", "一位独立开发者记录了用智能体 48 小时做完记账 App 并上架的过程，帖子里公开了提示词和收入截图。", "复盘这条帖子的工作流，写成「普通人也能抄」的版本", model.KindWork, 18, curveRising, 16, []model.Platform{model.X, model.Reddit}, []string{"I built and shipped a budgeting app in 48 hours with an agent. Here's every prompt.", "48 小时做完一个记账 App 上架，全程用 agent"}, 0.7},
 	{"ai-coding", "Relay MCP 市场上线", "Relay 上线 MCP 插件市场，首批 200 个插件；讨论集中在权限隔离和恶意插件风险。", "列一份安装 MCP 插件前要检查的 5 件事", model.KindLaunch, 26, curveSteady, 11, []model.Platform{model.X}, []string{"Relay just launched an MCP marketplace with 200 servers.", "Before you install random MCP servers: check what they can read."}, 0.5},
 	{"ai-coding", "Halcyon IDE 定价调整争议", "Halcyon IDE 把无限额度改成按量计费，老用户反弹明显；也有人认为新价格对轻度用户更便宜。", "算一笔账：不同使用强度下新旧价格谁更划算", model.KindDiscussion, 33, curveCooling, 13, []model.Platform{model.X, model.Reddit}, []string{"Halcyon IDE pricing change is rough for heavy users.", "Did the math: new Halcyon pricing is cheaper for 70% of users."}, 0.46},
+	{"fde", "Lattice 一次开放 200 个 FDE 岗位", "AI 公司 Lattice 一次开放 200 个前线部署工程师岗位并公开薪资区间；讨论集中在 FDE 和解决方案工程师到底差在哪。", "对比 FDE、解决方案工程师、咨询顾问三种岗位的日常和薪资，写给想转岗的工程师", model.KindIndustry, 7, curveRising, 17, []model.Platform{model.X, model.Reddit, model.YouTube}, []string{"Lattice is hiring 200 forward deployed engineers. Comp bands are public.", "FDE vs solutions engineer: one ships code at the customer, the other ships slides.", "一次招 200 个 FDE，这个岗位真的要起来了"}, 0.81},
+	{"fde", "「人人都在招 FDE」是不是泡沫", "一条「每家 AI 公司都在招 FDE」的帖子引发争论：有人认为这是产品不够好用的补丁，也有人说这是 AI 落地最短的路。", "写一篇「FDE 是补丁还是护城河」，带上三家公司的真实招聘要求", model.KindDiscussion, 2, curveNew, 11, []model.Platform{model.X, model.Reddit, model.TikTok}, []string{"Every AI startup is hiring FDEs. That tells you the product isn't self-serve yet.", "Hot take: forward deployed engineering is the moat, not the model.", "FDE 到底是不是换了名字的外包？"}, 0.66},
+	{"fde", "FDE 驻场 90 天落地复盘", "一位 FDE 公开驻场 90 天帮制造业客户落地智能体的复盘：前两周只做数据清点，真正写代码的时间不到三成。", "把这份复盘整理成「FDE 驻场 90 天」检查清单", model.KindDiscussion, 22, curveSteady, 13, []model.Platform{model.X, model.YouTube}, []string{"90 days embedded at a manufacturer as an FDE. Week one was all spreadsheets.", "What I wish I knew before my first forward deployed engagement."}, 0.6},
 }
 
 var history = []struct {
@@ -73,11 +76,13 @@ var history = []struct {
 	{"ai-coding", "AI 编程训练营退款风波", "某 AI 编程训练营被学员集体要求退款，讨论速成课程的真实效果。", model.KindDiscussion, 10, 0.4},
 	{"ai-models", "Ember 语音模型实时对话", "Ember 语音模型把对话延迟压到 200 毫秒以内，演示视频广泛传播。", model.KindLaunch, 13, 0.65},
 	{"ai-creation", "Lumen 图像模型海报挑战", "社区发起用新图像模型做电影海报的挑战，优秀作品被官方转发。", model.KindWork, 4, 0.5},
+	{"fde", "FDE 面试题合集走红", "一份整理自十几家 AI 公司的 FDE 面试题合集在 X 上被大量收藏，重点考客户沟通和现场排障。", model.KindDiscussion, 3, 0.7},
+	{"fde", "Meridian 推出 FDE 训练营", "Meridian 推出面向后端工程师的 FDE 转岗训练营，课程包含驻场模拟和客户谈判。", model.KindIndustry, 8, 0.5},
 }
 
 var handles = []string{"mira_builds", "devon_ai", "kaito_lab", "lin_creates", "noah_ships", "aiko_frames", "omar_codes", "yuna_ml", "felix_render", "sana_agent", "theo_bench", "ruth_ux", "jun_prompt", "ivy_music", "ben_open", "leo_film", "chen_dev", "zoe_pixels", "kai_infra", "mei_story"}
 
-var communities = map[string][]string{"ai-models": {"LocalLLaMA", "singularity"}, "ai-creation": {"aivideo", "StableDiffusion"}, "ai-coding": {"ClaudeAI", "ChatGPTCoding"}}
+var communities = map[string][]string{"ai-models": {"LocalLLaMA", "singularity"}, "ai-creation": {"aivideo", "StableDiffusion"}, "ai-coding": {"ClaudeAI", "ChatGPTCoding"}, "fde": {"cscareerquestions", "ExperiencedDevs"}}
 
 func heatAt(c curve, frac float64) float64 {
 	switch c {

@@ -67,7 +67,7 @@ func TestSeedIsCompleteAndIdempotent(t *testing.T) {
 		t.Fatal(err)
 	}
 	radars, _ := st.Radars(ctx)
-	if len(radars) != 3 {
+	if len(radars) != 4 {
 		t.Fatalf("radars = %d", len(radars))
 	}
 }

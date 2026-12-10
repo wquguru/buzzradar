@@ -12,6 +12,7 @@ import { TopicCard } from "@/components/TopicCard";
 import { getBoard, getOverview, getTopic } from "@/lib/api";
 import { compact, usd } from "@/lib/format";
 import { kindLabel, kinds, platformLabel, platforms } from "@/lib/labels";
+import { monidUrl } from "@/lib/links";
 import { growth, movers } from "@/lib/trend";
 import type { Kind, RadarStatus, Topic } from "@/lib/types";
 
@@ -89,9 +90,9 @@ function Movers({ topics }: { topics: Topic[] }) {
 
 function Pulse({ topics, scanned, spend, budget }: { topics: number; scanned: number; spend: number; budget: number }) {
   const cells = [
-    { v: String(topics), l: "正在跟踪的话题" },
-    { v: compact(scanned), l: "上一轮扫描的帖子" },
-    { v: usd(spend), l: `本月花费 / ${usd(budget)}` },
+    { v: String(topics), l: "在跟踪的话题" },
+    { v: compact(scanned), l: "上轮扫描帖子" },
+    { v: usd(spend), l: `本月花费 · 上限 ${usd(budget)}` },
   ];
   return (
     <section className="panel grid grid-cols-3 gap-px overflow-hidden bg-line">
@@ -160,6 +161,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
               {platformLabel[p]}
             </span>
           ))}
+          <a
+            href={monidUrl}
+            target="_blank"
+            rel="sponsored noopener"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel py-1 pl-1 pr-3 text-[13px] text-soft shadow-card transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-white">数据接口</span>
+            Monid
+            <span aria-hidden className="text-faint">↗</span>
+          </a>
         </div>
         <div className="mt-14 xl:mr-72">
           <StreamHero topics={all.topics} now={now} />

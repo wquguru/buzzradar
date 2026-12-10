@@ -5,6 +5,7 @@ import { getOverview, getScans } from "@/lib/api";
 import { ago, usd } from "@/lib/format";
 import { platformLabel, platformParts } from "@/lib/labels";
 import { RadarIcon } from "@/components/Icons";
+import { monidUrl } from "@/lib/links";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,13 @@ export default async function RadarsPage() {
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
             <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(budgetPct, 1)}%` }} />
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-faint">到上限后只跑免费接口（Reddit、TikTok），X 与 YouTube 暂停到下个月。</p>
+          <p className="mt-2 text-[11px] leading-relaxed text-faint">
+            付费调用走{" "}
+            <a href={monidUrl} target="_blank" rel="sponsored noopener" className="font-medium text-soft underline underline-offset-2 hover:text-ink">
+              Monid
+            </a>
+            。到上限后只跑免费接口（Reddit、TikTok），X 与 YouTube 暂停到下个月。
+          </p>
         </div>
       </header>
 

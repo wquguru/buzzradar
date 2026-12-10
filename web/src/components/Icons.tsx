@@ -12,7 +12,7 @@ export function PlatformIcon({ platform, className, mono }: { platform: Platform
   );
 }
 
-function GlyphSvg({ name, className, strokeWidth = 1.75 }: { name: string; className?: string; strokeWidth?: number }) {
+export function GlyphSvg({ name, className, strokeWidth = 1.75 }: { name: string; className?: string; strokeWidth?: number }) {
   const g = glyphs[name] ?? glyphs.flame;
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">

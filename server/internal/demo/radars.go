@@ -53,6 +53,18 @@ func DefaultRadars(nowMs int64) []model.Radar {
 			},
 			Exclude: []string{},
 		},
+		{
+			ID: "fde", Name: "FDE 前线部署", Color: "#14A37F", Icon: "briefcase", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
+			Focus: "FDE（Forward Deployed Engineer，前线部署工程师）：OpenAI、Anthropic、Palantir 和 AI 创业公司的 FDE 岗位与招聘、FDE 的工作方式和驻场案例、企业 AI 落地交付，以及工程师转 FDE 的讨论与薪资。只收和 FDE、前线部署、企业 AI 落地直接相关的内容，泛泛的求职、裁员、面试焦虑不收。",
+			Queries: []model.Query{
+				x(`("forward deployed engineer" OR "forward deployed engineers" OR "forward-deployed engineer" OR "forward deployed engineering") min_faves:30`),
+				x(`("forward deployed" OR FDE OR FDEs) (AI OR OpenAI OR Anthropic OR Palantir OR hiring OR startup OR enterprise) min_faves:150 lang:en`),
+				x(`(FDE OR 前线部署工程师 OR 前置部署工程师 OR "forward deployed") min_faves:20 lang:zh`),
+				tiktok("forward deployed engineer"),
+				youtube("forward deployed engineer"),
+			},
+			Exclude: []string{"FDE exam", "Food and Drug"},
+		},
 	}
 }
 

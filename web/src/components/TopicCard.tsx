@@ -14,15 +14,9 @@ export function TopicCard({ topic, rank }: { topic: Topic; rank: number }) {
       <Link href={`/t/${topic.id}`} className="panel group flex h-full flex-col p-5 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift">
         <div className="flex items-start justify-between gap-4">
           <h3 className="line-clamp-2 min-h-[2.75rem] text-[16px] font-semibold leading-snug text-ink">{topic.title}</h3>
-          <div className="flex shrink-0 gap-4 text-right">
-            <div>
-              <div className="text-lg font-semibold leading-6 text-accent tabular">{topic.score}</div>
-              <div className="text-[11px] text-muted">热度</div>
-            </div>
-            <div>
-              <Growth value={g} className="text-lg leading-6" />
-              <div className="text-[11px] text-muted">增长</div>
-            </div>
+          <div className="shrink-0 text-right" title="热度 / 48 小时增长">
+            <div className="text-[26px] font-semibold leading-7 tracking-tight text-accent tabular">{topic.score}</div>
+            <Growth value={g} className="text-[13px]" />
           </div>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">

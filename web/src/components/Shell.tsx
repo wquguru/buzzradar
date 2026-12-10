@@ -3,14 +3,16 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { githubUrl, monidUrl } from "@/lib/links";
 import { PaletteButton } from "./CommandPalette";
+import { GlyphSvg } from "./Icons";
 import { Logo } from "./Logo";
 
 const links = [
-  { href: "/", label: "热门", match: (p: string) => p === "/" || p.startsWith("/t/") },
-  { href: "/timeline", label: "爆点记录", match: (p: string) => p.startsWith("/timeline") },
-  { href: "/radars", label: "关注面", match: (p: string) => p.startsWith("/radars") },
-  { href: "/connect", label: "接入", match: (p: string) => p.startsWith("/connect") },
+  { href: "/", label: "热门", icon: "flame", match: (p: string) => p === "/" || p.startsWith("/t/") },
+  { href: "/timeline", label: "爆点记录", icon: "chart", match: (p: string) => p.startsWith("/timeline") },
+  { href: "/radars", label: "关注面", icon: "radar", match: (p: string) => p.startsWith("/radars") },
+  { href: "/connect", label: "接入", icon: "terminal", match: (p: string) => p.startsWith("/connect") },
 ];
 
 export function SiteHeader() {
@@ -39,7 +41,7 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <PaletteButton className="hidden md:inline-flex" />
-          <a href="https://github.com/wquguru/buzzradar" className="hidden rounded-xl bg-ink px-3.5 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-85 sm:inline-flex">
+          <a href={githubUrl} className="hidden rounded-xl bg-ink px-3.5 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-85 sm:inline-flex">
             GitHub
           </a>
         </div>
@@ -50,13 +52,19 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line bg-subtle pb-16 sm:pb-0">
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className="mt-20 border-t border-line bg-subtle pb-28 sm:pb-0">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <span className="flex items-center gap-2">
           <Logo className="size-5" />
           爆点雷达 · X、TikTok、Reddit、YouTube 上正在爆的事
         </span>
-        <span>数据经 Monid 采集 · 话题由模型归并 · 热度与势头按互动计算</span>
+        <span className="leading-relaxed">
+          数据经{" "}
+          <a href={monidUrl} target="_blank" rel="sponsored noopener" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+            Monid
+          </a>{" "}
+          采集 · 话题由模型归并 · 热度与势头按互动计算
+        </span>
       </div>
     </footer>
   );
@@ -65,13 +73,18 @@ export function SiteFooter() {
 export function MobileTabs() {
   const path = usePathname();
   return (
-    <nav aria-label="主导航" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-void/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden">
-      <ul className="grid grid-cols-4">
+    <nav aria-label="主导航" className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 sm:hidden">
+      <ul className="grid grid-cols-4 gap-1 rounded-[22px] border border-line/80 bg-void/80 p-1.5 shadow-lift backdrop-blur-xl">
         {links.map((l) => {
           const on = l.match(path);
           return (
             <li key={l.href}>
-              <Link href={l.href} aria-current={on ? "page" : undefined} className={clsx("flex h-14 items-center justify-center text-[13px] font-medium", on ? "text-accent" : "text-muted")}>
+              <Link
+                href={l.href}
+                aria-current={on ? "page" : undefined}
+                className={clsx("flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-medium transition-colors", on ? "bg-ink text-white" : "text-muted active:bg-raised")}
+              >
+                <GlyphSvg name={l.icon} className="size-5" strokeWidth={on ? 2 : 1.75} />
                 {l.label}
               </Link>
             </li>

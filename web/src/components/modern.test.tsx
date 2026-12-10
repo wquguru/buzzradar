@@ -4,6 +4,8 @@ import { CommandPalette, match, PaletteButton } from "./CommandPalette";
 import { CountUp } from "./CountUp";
 import { Logo } from "./Logo";
 import { StreamHero } from "./StreamHero";
+import { SiteFooter } from "./Shell";
+import { monidUrl } from "@/lib/links";
 import type { Topic } from "@/lib/types";
 
 const push = vi.fn();
@@ -69,9 +71,10 @@ describe("CommandPalette", () => {
 });
 
 describe("Logo", () => {
-  it("draws five rays and a peak dot", () => {
+  it("draws the b stem, two radar waves and the hot dot", () => {
     const { container } = render(<Logo />);
-    expect(container.querySelectorAll("path")).toHaveLength(5);
+    expect(container.querySelectorAll("path")).toHaveLength(3);
+    expect(container.querySelector("circle")).toBeTruthy();
     expect(container.querySelector("rect")).toBeTruthy();
     const plain = render(<Logo plain />).container;
     expect(plain.querySelector("rect")).toBeNull();
@@ -103,5 +106,15 @@ describe("StreamHero", () => {
   it("renders nothing without topics", () => {
     const { container } = render(<StreamHero topics={[]} now={0} />);
     expect(container.innerHTML).toBe("");
+  });
+});
+
+describe("SiteFooter", () => {
+  it("credits Monid with the referral link, marked sponsored", () => {
+    render(<SiteFooter />);
+    const a = screen.getByRole("link", { name: "Monid" });
+    expect(a.getAttribute("href")).toBe(monidUrl);
+    expect(a.getAttribute("rel")).toContain("sponsored");
+    expect(monidUrl).toContain("fpr=wquguru-42ac53");
   });
 });

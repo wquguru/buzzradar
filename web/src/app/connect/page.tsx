@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { CopyButton } from "@/components/CopyButton";
+import { githubUrl, monidUrl } from "@/lib/links";
 
 export const metadata: Metadata = { title: "接入" };
 
 function Code({ code }: { code: string }) {
   return (
-    <div className="group relative mt-3 overflow-hidden rounded-xl bg-ink">
-      <pre className="overflow-x-auto p-4 pr-20 font-mono text-[12.5px] leading-relaxed text-white/85">{code}</pre>
-      <CopyButton text={code} className="absolute right-2 top-2 bg-panel" />
+    <div className="mt-3 overflow-hidden rounded-xl bg-ink">
+      <div className="flex items-center justify-between border-b border-white/10 py-1.5 pl-4 pr-1.5">
+        <span aria-hidden className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+        </span>
+        <CopyButton text={code} className="bg-panel" />
+      </div>
+      <pre className="no-scrollbar overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-white/85">{code}</pre>
     </div>
   );
 }
@@ -34,7 +42,7 @@ export default async function ConnectPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
-      <h1 className="display text-4xl font-semibold sm:text-5xl">四种用法</h1>
+      <h1 className="display text-4xl font-semibold sm:text-5xl">五种用法</h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">同一份雷达数据，网页给人看，Skill 给 Agent 用，API 接你自己的工作流，命令行适合定时任务。</p>
 
       <div className="mt-8 grid gap-4">
@@ -59,6 +67,31 @@ export default async function ConnectPage() {
 
         <Way n="04" title="命令行" who="给服务器上的定时任务">
           <Code code={`docker compose exec server buzzradar digest      # 打印当前热榜\ndocker compose exec server buzzradar scan ai-coding  # 立即扫一个关注面`} />
+        </Way>
+        <Way n="05" title="自己部署一个" who="给想要自己的雷达、自己的关注面的人：一台机器 + 两个 key">
+          <ol className="mt-1 space-y-3">
+            <li className="flex gap-3">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">1</span>
+              <div className="min-w-0 flex-1">
+                <p>在 Monid 注册，拿一个 API key。X、TikTok、Reddit、YouTube 的采集都走它，三个关注面每 3 小时一轮，一个月大约 $1.2。</p>
+                <a
+                  href={monidUrl}
+                  target="_blank"
+                  rel="sponsored noopener"
+                  className="mt-3 inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+                >
+                  去 Monid 注册拿 key <span aria-hidden>↗</span>
+                </a>
+              </div>
+            </li>
+            <li className="flex gap-3">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white">2</span>
+              <div className="min-w-0 flex-1">
+                <p>再准备一个 OpenAI 兼容的模型 key（默认 OpenRouter 上的 qwen3.7-flash），填进 .env 启动：</p>
+                <Code code={`git clone ${githubUrl} && cd buzzradar\ncp .env.example .env   # 填 MONID_API_KEY、BUZZRADAR_LLM_API_KEY\nmake up`} />
+              </div>
+            </li>
+          </ol>
         </Way>
       </div>
     </div>

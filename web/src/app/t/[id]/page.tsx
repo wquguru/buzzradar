@@ -103,6 +103,19 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
             ))}
           </dl>
 
+          {t.angle ? (
+            <section className="panel mt-5 overflow-hidden lg:hidden">
+              <div className="bg-warm-soft px-5 py-4">
+                <div className="text-xs font-medium text-warm">可写角度</div>
+                <p className="mt-1.5 text-[17px] font-semibold leading-snug text-ink">{t.angle}</p>
+              </div>
+              <div className="flex flex-col gap-2 p-5">
+                <CopyButton text={brief(d)} label="复制选题简报" primary />
+                <p className="text-center text-xs text-muted">标题、摘要、角度和 5 条证据链接，Markdown 格式</p>
+              </div>
+            </section>
+          ) : null}
+
           <section className="mt-8">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-[19px] font-semibold">
@@ -112,16 +125,30 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
             </div>
             <p className="mt-1 text-[13px] text-muted">按互动排序。摘要记录的是大家在聊什么，写之前点开原帖核实。</p>
             <ul className="mt-2 divide-y divide-line">
-              {d.posts.map((p) => (
+              {d.posts.slice(0, 6).map((p) => (
                 <PostItem key={p.id} post={p} now={now} />
               ))}
             </ul>
+            {d.posts.length > 6 ? (
+              <details className="group">
+                <summary className="mt-2 flex cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-line py-3 text-sm font-medium text-soft transition-colors hover:border-line-strong hover:text-ink [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">再看 {d.posts.length - 6} 条证据帖</span>
+                  <span className="hidden group-open:inline">收起</span>
+                  <span aria-hidden className="transition-transform group-open:rotate-180">↓</span>
+                </summary>
+                <ul className="mt-2 divide-y divide-line">
+                  {d.posts.slice(6).map((p) => (
+                    <PostItem key={p.id} post={p} now={now} />
+                  ))}
+                </ul>
+              </details>
+            ) : null}
           </section>
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {t.angle ? (
-            <section className="panel overflow-hidden">
+            <section className="panel hidden overflow-hidden lg:block">
               <div className="bg-warm-soft px-5 py-4">
                 <div className="text-xs font-medium text-warm">可写角度</div>
                 <p className="mt-1.5 text-[17px] font-semibold leading-snug text-ink">{t.angle}</p>

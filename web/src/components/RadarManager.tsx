@@ -138,7 +138,7 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
         </div>
         <fieldset className="mt-4">
           <legend className="text-xs text-muted">图标</legend>
-          <div className="mt-2 grid w-fit grid-cols-7 gap-2">
+          <div className="mt-2 grid w-fit grid-cols-5 gap-2 sm:grid-cols-8">
             {glyphNames.map((g) => {
               const on = glyphFor(d.icon, `${d.name} ${d.focus}`) === g;
               return (
