@@ -5,6 +5,7 @@ import { CountUp } from "./CountUp";
 import { Logo } from "./Logo";
 import { StreamHero } from "./StreamHero";
 import { SiteFooter } from "./Shell";
+import { PlatformIcon, PlatformSprite } from "./Icons";
 import { monidUrl } from "@/lib/links";
 import type { Topic } from "@/lib/types";
 
@@ -116,5 +117,20 @@ describe("SiteFooter", () => {
     expect(a.getAttribute("href")).toBe(monidUrl);
     expect(a.getAttribute("rel")).toContain("sponsored");
     expect(monidUrl).toContain("fpr=wquguru-42ac53");
+  });
+});
+
+describe("PlatformSprite", () => {
+  it("defines each platform path once and icons reference it", () => {
+    const { container } = render(
+      <>
+        <PlatformSprite />
+        <PlatformIcon platform="x" />
+        <PlatformIcon platform="x" />
+      </>,
+    );
+    expect(container.querySelectorAll("symbol")).toHaveLength(4);
+    expect(container.querySelectorAll("path")).toHaveLength(4);
+    expect([...container.querySelectorAll("use")].map((u) => u.getAttribute("href"))).toEqual(["#pi-x", "#pi-x"]);
   });
 });

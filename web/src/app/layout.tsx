@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { CommandPalette } from "@/components/CommandPalette";
+import { PlatformSprite } from "@/components/Icons";
 import { MobileTabs, SiteFooter, SiteHeader } from "@/components/Shell";
 import "./globals.css";
 
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
+        <PlatformSprite />
         <SiteHeader />
         <main className="relative z-10">{children}</main>
         <SiteFooter />

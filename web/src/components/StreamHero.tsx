@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { streamLayers, windowFor } from "@/lib/stream";
-import type { Topic } from "@/lib/types";
+import { streamLayers, windowFor, type StreamTopic } from "@/lib/stream";
 
 const H = 300;
 
-export function StreamHero({ topics, now }: { topics: Topic[]; now: number }) {
+export function StreamHero({ topics, now }: { topics: StreamTopic[]; now: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(1200);
   const [hover, setHover] = useState<string | null>(null);

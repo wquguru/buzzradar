@@ -11,6 +11,7 @@ import { StreamHero } from "@/components/StreamHero";
 import { TopicCard } from "@/components/TopicCard";
 import { getBoard, getOverview, getTopic } from "@/lib/api";
 import { compact, usd } from "@/lib/format";
+import { slimStream } from "@/lib/stream";
 import { kindLabel, kinds, platformLabel, platforms } from "@/lib/labels";
 import { monidUrl } from "@/lib/links";
 import { growth, movers } from "@/lib/trend";
@@ -18,10 +19,13 @@ import type { Kind, RadarStatus, Topic } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-function href(radar: string | undefined, kind: string | undefined) {
+const PAGE = 24;
+
+function href(radar: string | undefined, kind: string | undefined, all?: boolean) {
   const q = new URLSearchParams();
   if (radar) q.set("radar", radar);
   if (kind) q.set("kind", kind);
+  if (all) q.set("all", "1");
   const s = q.toString();
   return s ? `/?${s}` : "/";
 }
@@ -116,11 +120,14 @@ function Pulse({ topics, scanned, spend, budget }: { topics: number; scanned: nu
   );
 }
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ radar?: string; kind?: string }> }) {
+export default async function Home({ searchParams }: { searchParams: Promise<{ radar?: string; kind?: string; all?: string }> }) {
   const sp = await searchParams;
   const radar = typeof sp.radar === "string" ? sp.radar : undefined;
   const kind = typeof sp.kind === "string" && (kinds as string[]).includes(sp.kind) ? (sp.kind as Kind) : undefined;
-  const [overview, board, all] = await Promise.all([getOverview(), getBoard({ radar, kind }), getBoard({ radar })]);
+  const showAll = sp.all === "1";
+  const [overview, board, all] = await Promise.all([getOverview(), getBoard({ radar, kind }), kind ? getBoard({ radar }) : null]).then(
+    ([o, b, a]) => [o, b, a ?? b] as const,
+  );
   if (!overview || !board || !all) return <Unreachable />;
 
   const now = overview.now;
@@ -183,7 +190,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           </a>
         </div>
         <div className="mt-14 xl:mr-72">
-          <StreamHero topics={all.topics} now={now} />
+          <StreamHero topics={slimStream(all.topics)} now={now} />
         </div>
       </section>
 
@@ -227,10 +234,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
               </div>
             </div>
             <ol className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {rest.map((t, i) => (
+              {(showAll ? rest : rest.slice(0, PAGE)).map((t, i) => (
                 <TopicCard key={t.id} topic={t} rank={i} />
               ))}
             </ol>
+            {!showAll && rest.length > PAGE ? (
+              <Link
+                href={href(radar, kind, true)}
+                scroll={false}
+                className="mt-6 flex items-center justify-center gap-2 rounded-2xl border border-line py-3.5 text-sm font-medium text-soft transition-colors hover:border-line-strong hover:text-ink"
+              >
+                再看 {rest.length - PAGE} 个话题 <span aria-hidden>↓</span>
+              </Link>
+            ) : null}
           </section>
         </>
       )}

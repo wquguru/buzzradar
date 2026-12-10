@@ -4,10 +4,22 @@ import { platformBrand, platformPath } from "@/lib/platformIcons";
 import { platformLabel } from "@/lib/labels";
 import type { Platform } from "@/lib/types";
 
+export function PlatformSprite() {
+  return (
+    <svg aria-hidden width="0" height="0" className="absolute">
+      {(Object.keys(platformPath) as Platform[]).map((p) => (
+        <symbol key={p} id={`pi-${p}`} viewBox="0 0 24 24">
+          <path d={platformPath[p]} />
+        </symbol>
+      ))}
+    </svg>
+  );
+}
+
 export function PlatformIcon({ platform, className, mono }: { platform: Platform; className?: string; mono?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" role="img" aria-label={platformLabel[platform]} className={clsx("shrink-0", className ?? "size-3.5")} style={{ fill: mono ? "currentColor" : platformBrand[platform] }}>
-      <path d={platformPath[platform]} />
+      <use href={`#pi-${platform}`} />
     </svg>
   );
 }

@@ -41,15 +41,21 @@ export function CommandPalette() {
   const [sel, setSel] = useState(0);
   const [topics, setTopics] = useState<Item[]>([]);
   const input = useRef<HTMLInputElement>(null);
+  const loaded = useRef(0);
 
   const show = useCallback(() => {
     setOpen(true);
     setQ("");
     setSel(0);
+    if (loaded.current && Date.now() - loaded.current < 60_000) return;
+    loaded.current = Date.now();
     fetch("/api/board")
       .then((r) => (r.ok ? (r.json() as Promise<Board>) : null))
       .then((b) => b && setTopics(toItems(b.topics)))
-      .catch(() => setTopics([]));
+      .catch(() => {
+        loaded.current = 0;
+        setTopics([]);
+      });
   }, []);
 
   useEffect(() => {

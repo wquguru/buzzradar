@@ -1,9 +1,15 @@
 import type { Topic } from "./types";
 
+export type StreamTopic = Pick<Topic, "id" | "title" | "heat" | "spark" | "firstSeen" | "posts" | "radarName" | "score">;
+
+export function slimStream(topics: Topic[], n = 14): StreamTopic[] {
+  return topics.slice(0, n).map(({ id, title, heat, spark, firstSeen, posts, radarName, score }) => ({ id, title, heat, spark, firstSeen, posts, radarName, score }));
+}
+
 export const streamPalette = ["#ff5a1f", "#ff2d87", "#8b5cff", "#2f7bff", "#00b8c8", "#ffb020", "#e0368f", "#5b4bff", "#ff7a45", "#14a37f", "#c04dff", "#ff4f6d"];
 
 export interface Layer {
-  topic: Topic;
+  topic: StreamTopic;
   color: string;
   upper: { x: number; y: number }[];
   lower: { x: number; y: number }[];
@@ -17,7 +23,7 @@ const HOUR = 3600 * 1000;
 const MAX_WINDOW = 48 * HOUR;
 const MIN_WINDOW = 2 * HOUR;
 
-export function windowFor(topics: Topic[], now: number): number {
+export function windowFor(topics: StreamTopic[], now: number): number {
   if (topics.length === 0) return MAX_WINDOW;
   const oldest = Math.min(...topics.map((t) => t.firstSeen));
   const span = (now - oldest) * 1.25;
@@ -25,7 +31,7 @@ export function windowFor(topics: Topic[], now: number): number {
   return hours * HOUR;
 }
 
-export function seriesAt(t: Topic, times: number[], now: number, windowMs = MAX_WINDOW): number[] {
+export function seriesAt(t: StreamTopic, times: number[], now: number, windowMs = MAX_WINDOW): number[] {
   const values = t.spark.length ? t.spark : [t.heat];
   const start = Math.max(t.firstSeen, now - windowMs);
   const span = Math.max(now - start, 1);
@@ -70,11 +76,11 @@ export function smooth(values: number[]): number[] {
   });
 }
 
-export function streamLayers(topics: Topic[], now: number, width: number, height: number, samples = 48, windowMs = MAX_WINDOW): Layer[] {
+export function streamLayers(topics: StreamTopic[], now: number, width: number, height: number, samples = 48, windowMs = MAX_WINDOW): Layer[] {
   if (topics.length === 0) return [];
   const times = Array.from({ length: samples }, (_, i) => now - windowMs + (i / (samples - 1)) * windowMs);
   const ranked = [...topics].sort((a, b) => b.score - a.score);
-  const order: Topic[] = [];
+  const order: StreamTopic[] = [];
   ranked.forEach((t, i) => (i % 2 === 0 ? order.push(t) : order.unshift(t)));
   const series = order.map((t) => smooth(smooth(seriesAt(t, times, now, windowMs))));
   const totals = times.map((_, k) => series.reduce((n, s) => n + s[k], 0));
