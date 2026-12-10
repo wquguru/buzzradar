@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -317,5 +318,20 @@ func TestCosts(t *testing.T) {
 	empty := decode[costsOut](t, newHarness(t, false).do("GET", "/api/costs", "", ""))
 	if empty.Endpoints == nil || empty.Recent == nil || empty.Days == nil || empty.Radars == nil || len(empty.Plans) != 0 {
 		t.Fatalf("empty costs should give empty lists: %+v", empty)
+	}
+}
+
+func TestDigestLeadsWithChineseGapsBeyondTopList(t *testing.T) {
+	var topics []topicOut
+	for i := range 20 {
+		topics = append(topics, topicOut{Topic: model.Topic{Title: "话题" + strconv.Itoa(100 + i)[1:], Angle: "角度"}, Momentum: model.MomentumSteady})
+	}
+	topics[18].ZhGap, topics[18].Momentum = true, model.MomentumRising
+	body := renderDigest(topics, time.Unix(0, 0))
+	if !strings.Contains(body, "## 抢发") || !strings.Contains(body, "- 话题18（升温") {
+		t.Fatalf("gap beyond the top list should lead:\n%s", body)
+	}
+	if strings.Contains(body, "## 16. ") || !strings.Contains(body, "## 15. ") {
+		t.Fatalf("main list should stop at 15:\n%s", body)
 	}
 }

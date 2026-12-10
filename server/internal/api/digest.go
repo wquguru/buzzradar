@@ -35,7 +35,7 @@ func estimate(r model.Radar, now time.Time) int64 {
 func (s *Server) digest(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	nowMs := s.now().UnixMilli()
-	topics, err := s.Store.Topics(ctx, store.TopicFilter{RadarID: r.URL.Query().Get("radar"), SinceMs: nowMs - scan.ActiveWindow.Milliseconds(), Limit: 15})
+	topics, err := s.Store.Topics(ctx, store.TopicFilter{RadarID: r.URL.Query().Get("radar"), SinceMs: nowMs - scan.ActiveWindow.Milliseconds(), Limit: digestScanLimit})
 	if err != nil {
 		s.internal(w, err)
 		return
@@ -54,6 +54,12 @@ func (s *Server) digest(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte(renderDigest(out, s.now())))
 }
 
+const (
+	digestScanLimit = 80
+	digestTopics    = 15
+	digestGaps      = 8
+)
+
 func renderDigest(topics []topicOut, now time.Time) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "# 爆点雷达 · %s UTC\n\n", now.Format("2006-01-02 15:04"))
@@ -62,11 +68,12 @@ func renderDigest(topics []topicOut, now time.Time) string {
 		return b.String()
 	}
 	var gaps []string
-	for i, t := range topics {
-		if t.ZhGap {
-			gaps = append(gaps, fmt.Sprintf("- %d. %s（%s，%d 帖，中文帖 0）", i+1, t.Title, momentumLabel[t.Momentum], t.Posts))
+	for _, t := range topics {
+		if t.ZhGap && len(gaps) < digestGaps {
+			gaps = append(gaps, fmt.Sprintf("- %s（%s · 热度 %d · %d 帖 · 中文帖 0）：%s", t.Title, momentumLabel[t.Momentum], t.Score, t.Posts, t.Angle))
 		}
 	}
+	topics = topics[:min(len(topics), digestTopics)]
 	if len(gaps) > 0 {
 		b.WriteString("## 抢发：外网在升温，中文圈还没人写\n\n")
 		b.WriteString(strings.Join(gaps, "\n"))
