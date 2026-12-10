@@ -9,6 +9,7 @@
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
+  <a href="https://buzzradar.wqu.guru"><img src="https://img.shields.io/badge/Live-buzzradar.wqu.guru-FF2D87?style=for-the-badge&labelColor=0B0B0F" alt="Live" height="36"></a>
   <a href="#快速开始"><img src="https://img.shields.io/badge/Deploy-docker%20compose%20up-7CFFB2?style=for-the-badge&labelColor=0B0F0D" alt="Deploy" height="36"></a>
   <a href="skill/buzzradar/SKILL.md"><img src="https://img.shields.io/badge/Agent-Skill-FF7AD9?style=for-the-badge&labelColor=0B0F0D" alt="Agent Skill" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
