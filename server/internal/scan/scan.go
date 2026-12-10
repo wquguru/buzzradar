@@ -175,6 +175,12 @@ func (s *Scanner) Scan(ctx context.Context, radarID string) (model.Scan, error) 
 		}
 		s.log().Warn("scan: round failed", "radar", r.ID, "err", err)
 	}
+	for i := range sc.Ledger {
+		sc.Ledger[i].ScanID = id
+	}
+	if cerr := s.Store.AddCalls(ctx, sc.Ledger); cerr != nil {
+		s.log().Warn("scan: ledger", "radar", r.ID, "err", cerr)
+	}
 	if ferr := s.Store.FinishScan(ctx, sc); ferr != nil {
 		return sc, ferr
 	}
@@ -206,7 +212,7 @@ func (s *Scanner) round(ctx context.Context, r model.Radar, now time.Time) (mode
 		}
 		sources = free
 	}
-	posts, sc := s.collect(ctx, sources, nowMs, allowPaid)
+	posts, sc := s.collect(ctx, r.ID, sources, nowMs, allowPaid)
 	if len(posts) == 0 {
 		return sc, errNothingCollected
 	}
@@ -245,10 +251,12 @@ func (s *Scanner) round(ctx context.Context, r model.Radar, now time.Time) (mode
 	}
 	var groups []group.Group
 	if len(cand) > 0 {
-		groups, err = group.Posts(ctx, s.LLM, r.Focus, cand, current, assigned, nowMs)
+		m := &meter{inner: s.LLM}
+		groups, err = group.Posts(ctx, m, r.Focus, cand, current, assigned, nowMs)
 		if errors.Is(err, group.ErrRejected) {
-			groups, err = group.Posts(ctx, s.LLM, r.Focus, cand, current, assigned, nowMs)
+			groups, err = group.Posts(ctx, m, r.Focus, cand, current, assigned, nowMs)
 		}
+		sc.LLMTokens, sc.LLMCost = m.total()
 		if err != nil {
 			return sc, err
 		}
@@ -337,7 +345,40 @@ func (m merged) members(id string, links map[string][]string, stored map[string]
 	return out
 }
 
-func (s *Scanner) collect(ctx context.Context, sources []collect.Source, nowMs int64, allowPaid bool) ([]model.Post, model.Scan) {
+type meter struct {
+	inner llm.Completer
+	mu    sync.Mutex
+	used  llm.Usage
+}
+
+func (m *meter) Complete(ctx context.Context, system, user string) (string, error) {
+	mc, ok := m.inner.(llm.Metered)
+	if !ok {
+		return m.inner.Complete(ctx, system, user)
+	}
+	text, u, err := mc.CompleteUsage(ctx, system, user)
+	m.mu.Lock()
+	m.used.Tokens += u.Tokens
+	m.used.CostMicro += u.CostMicro
+	m.mu.Unlock()
+	return text, err
+}
+
+func (m *meter) total() (int64, int64) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.used.Tokens, m.used.CostMicro
+}
+
+func (s *Scanner) call(ctx context.Context, radarID string, src collect.Source, fallback bool) (monid.RunResult, model.Call, error) {
+	start := s.now()
+	res, err := s.Monid.Run(ctx, src.Provider, src.Endpoint, src.Body, src.MaxCost)
+	c := model.Call{RadarID: radarID, At: start.UnixMilli(), Platform: src.Platform, Provider: src.Provider, Endpoint: src.Endpoint,
+		Free: src.MaxCost == 0, Fallback: fallback, OK: err == nil, CostMicro: res.CostMicro, Ms: s.now().Sub(start).Milliseconds()}
+	return res, c, err
+}
+
+func (s *Scanner) collect(ctx context.Context, radarID string, sources []collect.Source, nowMs int64, allowPaid bool) ([]model.Post, model.Scan) {
 	sc := model.Scan{Platforms: map[model.Platform]int64{}}
 	var mu sync.Mutex
 	seen := map[string]int{}
@@ -352,21 +393,27 @@ func (s *Scanner) collect(ctx context.Context, sources []collect.Source, nowMs i
 			defer func() { <-sem }()
 			cctx, cancel := context.WithTimeout(ctx, callTimeout)
 			defer cancel()
-			res, err := s.Monid.Run(cctx, src.Provider, src.Endpoint, src.Body, src.MaxCost)
-			calls, cost := int64(1), res.CostMicro
+			res, first, err := s.call(cctx, radarID, src, false)
+			ledger := []model.Call{first}
 			if err != nil && !errors.Is(err, monid.ErrNotFound) && src.Fallback != nil && allowPaid {
 				src = *src.Fallback
-				res, err = s.Monid.Run(cctx, src.Provider, src.Endpoint, src.Body, src.MaxCost)
-				calls, cost = calls+1, cost+res.CostMicro
+				var second model.Call
+				res, second, err = s.call(cctx, radarID, src, true)
+				ledger = append(ledger, second)
 			}
 			var posts []model.Post
 			if err == nil {
 				posts, err = collect.Normalize(src, res.Output, nowMs)
 			}
+			last := &ledger[len(ledger)-1]
+			last.OK, last.Posts = err == nil, int64(len(posts))
 			mu.Lock()
 			defer mu.Unlock()
-			sc.Calls += calls
-			sc.CostMicro += cost
+			for _, c := range ledger {
+				sc.Calls++
+				sc.CostMicro += c.CostMicro
+			}
+			sc.Ledger = append(sc.Ledger, ledger...)
 			if err != nil && !errors.Is(err, monid.ErrNotFound) {
 				sc.Failed++
 				s.log().Warn("scan: source", "platform", src.Platform, "endpoint", src.Endpoint, "err", err)

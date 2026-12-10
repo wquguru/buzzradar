@@ -1,5 +1,5 @@
 import "server-only";
-import type { Board, Overview, Scan, Timeline, TopicDetail } from "./types";
+import type { Board, Costs, Overview, Scan, Timeline, TopicDetail } from "./types";
 
 export function apiBase(): string {
   return (process.env.BUZZRADAR_API_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
@@ -40,4 +40,8 @@ export function getTimeline(days: number, radar?: string) {
 export async function getScans(limit: number) {
   const res = await get<{ scans: Scan[] }>(`/api/scans?limit=${limit}`);
   return res?.scans ?? null;
+}
+
+export function getCosts() {
+  return get<Costs>("/api/costs");
 }

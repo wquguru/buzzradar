@@ -115,7 +115,7 @@ func newScanner(cfg config.Config, st *store.Store, log *slog.Logger) *scan.Scan
 }
 
 func newServer(cfg config.Config, st *store.Store, sc *scan.Scanner, log *slog.Logger) *api.Server {
-	return &api.Server{Store: st, Scanner: sc, AdminToken: cfg.AdminToken, Demo: cfg.Demo, BudgetMicro: cfg.BudgetMicro, Log: log}
+	return &api.Server{Store: st, Scanner: sc, AdminToken: cfg.AdminToken, Demo: cfg.Demo, BudgetMicro: cfg.BudgetMicro, LLMModel: cfg.LLMModel, Log: log}
 }
 
 func serve(ctx context.Context, cfg config.Config, st *store.Store, sc *scan.Scanner, log *slog.Logger) error {

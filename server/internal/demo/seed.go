@@ -6,7 +6,9 @@ import (
 	"math"
 	"math/rand/v2"
 	"strconv"
+	"time"
 
+	"github.com/wquguru/buzzradar/server/internal/collect"
 	"github.com/wquguru/buzzradar/server/internal/model"
 	"github.com/wquguru/buzzradar/server/internal/score"
 	"github.com/wquguru/buzzradar/server/internal/store"
@@ -221,7 +223,17 @@ func seedScans(ctx context.Context, st *store.Store, rng *rand.Rand, nowMs int64
 				Calls: int64(len(r.Queries)), Posts: posts, Kept: min(posts, 140), Topics: int64(6 + rng.IntN(10)),
 				CostMicro: int64(2500 + rng.IntN(2000)),
 				Platforms: map[model.Platform]int64{model.X: posts * 6 / 10, model.Reddit: posts * 2 / 10, model.TikTok: posts / 10, model.YouTube: posts / 10}}
+			calls := demoCalls(r, id, at, rng)
+			sc.Calls, sc.CostMicro = int64(len(calls)), 0
+			for _, c := range calls {
+				sc.CostMicro += c.CostMicro
+			}
+			sc.LLMTokens = int64(52000 + rng.IntN(30000))
+			sc.LLMCost = sc.LLMTokens / 40
 			if err := st.FinishScan(ctx, sc); err != nil {
+				return err
+			}
+			if err := st.AddCalls(ctx, calls); err != nil {
 				return err
 			}
 		}
@@ -230,4 +242,24 @@ func seedScans(ctx context.Context, st *store.Store, rng *rand.Rand, nowMs int64
 		}
 	}
 	return nil
+}
+
+func demoCalls(r model.Radar, scanID, at int64, rng *rand.Rand) []model.Call {
+	var out []model.Call
+	for i, src := range collect.Plan(r, time.UnixMilli(at)) {
+		c := model.Call{ScanID: scanID, RadarID: r.ID, At: at + int64(i)*700, Platform: src.Platform, Provider: src.Provider, Endpoint: src.Endpoint,
+			Free: src.MaxCost == 0, OK: true, Posts: int64(12 + rng.IntN(14)), Ms: int64(1800 + rng.IntN(5200))}
+		if !c.Free {
+			c.CostMicro = collect.EstimateCostMicro([]collect.Source{src}) - int64(rng.IntN(120))
+		}
+		if c.Free && src.Fallback != nil && rng.IntN(9) == 0 {
+			c.OK, c.Posts = false, 0
+			fb := *src.Fallback
+			out = append(out, c, model.Call{ScanID: scanID, RadarID: r.ID, At: c.At + c.Ms, Platform: fb.Platform, Provider: fb.Provider, Endpoint: fb.Endpoint,
+				Fallback: true, OK: true, Posts: int64(10 + rng.IntN(10)), CostMicro: collect.EstimateCostMicro([]collect.Source{fb}), Ms: int64(2400 + rng.IntN(3000))})
+			continue
+		}
+		out = append(out, c)
+	}
+	return out
 }

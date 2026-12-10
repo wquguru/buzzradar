@@ -148,6 +148,35 @@ func TestScanFallsBackAndRespectsBudget(t *testing.T) {
 	if res.Calls != 3 || res.CostMicro != 840 || res.Failed != 0 {
 		t.Fatalf("fallback scan = %+v", res)
 	}
+	ledger, err := s.Store.RecentCalls(ctx, 10)
+	if err != nil || len(ledger) != 3 {
+		t.Fatalf("ledger = %+v %v", ledger, err)
+	}
+	var free, fallback, paid int
+	var cost int64
+	for _, c := range ledger {
+		if c.ScanID != res.ID || c.RadarID != "r" {
+			t.Fatalf("call not tied to scan: %+v", c)
+		}
+		cost += c.CostMicro
+		switch {
+		case c.Fallback:
+			fallback++
+			if c.Free || !c.OK || c.CostMicro == 0 || c.Endpoint != "/reddit.subreddit_posts" {
+				t.Fatalf("fallback call = %+v", c)
+			}
+		case c.Free:
+			free++
+			if c.OK || c.CostMicro != 0 {
+				t.Fatalf("failed free call = %+v", c)
+			}
+		default:
+			paid++
+		}
+	}
+	if free != 1 || fallback != 1 || paid != 1 || cost != res.CostMicro {
+		t.Fatalf("free=%d fallback=%d paid=%d cost=%d", free, fallback, paid, cost)
+	}
 	s.BudgetMicro = 100
 	m.calls = nil
 	delete(m.fail, "sft/free/reddit/subreddit-posts")

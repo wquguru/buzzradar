@@ -288,3 +288,34 @@ func TestSlugify(t *testing.T) {
 	}
 	_, _ = io.Copy(io.Discard, rec.Body)
 }
+
+func TestCosts(t *testing.T) {
+	h := newHarness(t, true)
+	c := decode[costsOut](t, h.do("GET", "/api/costs", "", ""))
+	if c.BudgetMicro != 3_000_000 || c.Month.Scans == 0 || c.Month.CostMicro <= 0 || c.Month.LLMCost <= 0 || c.Total.FirstCall == 0 {
+		t.Fatalf("costs summary = %+v %+v", c.Month, c.Total)
+	}
+	if len(c.Plans) != 4 || len(c.Recent) != 40 || len(c.Days) == 0 || len(c.Radars) != 4 {
+		t.Fatalf("plans=%d recent=%d days=%d radars=%d", len(c.Plans), len(c.Recent), len(c.Days), len(c.Radars))
+	}
+	var free, paid bool
+	for _, e := range c.Endpoints {
+		if e.Free {
+			free = free || e.CostMicro == 0
+		} else {
+			paid = paid || e.CostMicro > 0
+		}
+	}
+	if !free || !paid {
+		t.Fatalf("endpoints = %+v", c.Endpoints)
+	}
+	for _, p := range c.Plans {
+		if len(p.Sources) == 0 || p.EveryMin <= 0 || p.MonthMicro != p.RoundMicro*int64(month/time.Duration(p.EveryMin)/time.Minute) {
+			t.Fatalf("plan = %+v", p)
+		}
+	}
+	empty := decode[costsOut](t, newHarness(t, false).do("GET", "/api/costs", "", ""))
+	if empty.Endpoints == nil || empty.Recent == nil || empty.Days == nil || empty.Radars == nil || len(empty.Plans) != 0 {
+		t.Fatalf("empty costs should give empty lists: %+v", empty)
+	}
+}

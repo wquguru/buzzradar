@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { RadarManager } from "@/components/RadarManager";
 import { Unreachable } from "@/components/States";
 import { getOverview, getScans } from "@/lib/api";
@@ -40,7 +41,10 @@ export default async function RadarsPage() {
             <a href={monidUrl} target="_blank" rel="sponsored noopener" className="font-medium text-soft underline underline-offset-2 hover:text-ink">
               Monid
             </a>
-            。到上限后只跑免费接口（Reddit、TikTok），X 与 YouTube 暂停到下个月。
+            。到上限后只跑免费接口（Reddit、TikTok），X 与 YouTube 暂停到下个月。{" "}
+            <Link href="/costs" className="font-medium text-soft underline underline-offset-2 hover:text-ink">
+              看逐笔账本 →
+            </Link>
           </p>
         </div>
       </header>

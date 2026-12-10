@@ -96,12 +96,22 @@ function Pulse({ topics, scanned, spend, budget }: { topics: number; scanned: nu
   ];
   return (
     <section className="panel grid grid-cols-3 gap-px overflow-hidden bg-line">
-      {cells.map((c) => (
-        <div key={c.l} className="bg-panel px-4 py-3.5">
-          <div className="text-xl font-semibold text-ink tabular">{c.v}</div>
-          <div className="mt-0.5 text-xs leading-snug text-muted">{c.l}</div>
-        </div>
-      ))}
+      {cells.map((c, i) =>
+        i === cells.length - 1 ? (
+          <Link key={c.l} href="/costs" className="group bg-panel px-4 py-3.5 transition-colors hover:bg-subtle">
+            <div className="flex items-center justify-between text-xl font-semibold text-ink tabular">
+              {c.v}
+              <span aria-hidden className="text-sm text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink">→</span>
+            </div>
+            <div className="mt-0.5 text-xs leading-snug text-muted">{c.l}</div>
+          </Link>
+        ) : (
+          <div key={c.l} className="bg-panel px-4 py-3.5">
+            <div className="text-xl font-semibold text-ink tabular">{c.v}</div>
+            <div className="mt-0.5 text-xs leading-snug text-muted">{c.l}</div>
+          </div>
+        ),
+      )}
     </section>
   );
 }

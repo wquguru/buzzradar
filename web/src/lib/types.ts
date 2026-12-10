@@ -128,3 +128,87 @@ export interface Timeline {
   days: TimelineDay[];
   bursts: Topic[];
 }
+
+interface Call {
+  id: number;
+  scanId: number;
+  radarId: string;
+  at: number;
+  platform: Platform;
+  provider: string;
+  endpoint: string;
+  free: boolean;
+  fallback: boolean;
+  ok: boolean;
+  posts: number;
+  costMicro: number;
+  ms: number;
+}
+
+export interface EndpointStat {
+  platform: Platform;
+  provider: string;
+  endpoint: string;
+  free: boolean;
+  calls: number;
+  ok: number;
+  fallbacks: number;
+  posts: number;
+  costMicro: number;
+  avgMs: number;
+}
+
+export interface DayCost {
+  day: number;
+  freeCalls: number;
+  paidCalls: number;
+  costMicro: number;
+  llmCostMicro: number;
+}
+
+interface Spend {
+  scans: number;
+  calls: number;
+  costMicro: number;
+  llmTokens: number;
+  llmCostMicro: number;
+  topics: number;
+  posts: number;
+  firstCallAt: number;
+}
+
+interface PlanSource {
+  platform: Platform;
+  provider: string;
+  endpoint: string;
+  free: boolean;
+  estMicro: number;
+  fallback: string;
+  query: string;
+}
+
+interface Plan {
+  radarId: string;
+  name: string;
+  color: string;
+  icon: string;
+  everyMin: number;
+  roundMicro: number;
+  monthMicro: number;
+  sources: PlanSource[];
+}
+
+export interface Costs {
+  now: number;
+  demo: boolean;
+  monthStart: number;
+  budgetMicro: number;
+  llmModel: string;
+  month: Spend;
+  total: Spend;
+  endpoints: EndpointStat[];
+  days: DayCost[];
+  radars: { radarId: string; calls: number; freeCalls: number; costMicro: number; posts: number }[];
+  recent: Call[];
+  plans: Plan[];
+}

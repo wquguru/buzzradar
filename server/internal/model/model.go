@@ -124,4 +124,23 @@ type Scan struct {
 	CostMicro  int64              `json:"costMicro"`
 	Platforms  map[Platform]int64 `json:"platforms"`
 	Error      string             `json:"error"`
+	LLMTokens  int64              `json:"llmTokens"`
+	LLMCost    int64              `json:"llmCostMicro"`
+	Ledger     []Call             `json:"-"`
+}
+
+type Call struct {
+	ID        int64    `json:"id"`
+	ScanID    int64    `json:"scanId"`
+	RadarID   string   `json:"radarId"`
+	At        int64    `json:"at"`
+	Platform  Platform `json:"platform"`
+	Provider  string   `json:"provider"`
+	Endpoint  string   `json:"endpoint"`
+	Free      bool     `json:"free"`
+	Fallback  bool     `json:"fallback"`
+	OK        bool     `json:"ok"`
+	Posts     int64    `json:"posts"`
+	CostMicro int64    `json:"costMicro"`
+	Ms        int64    `json:"ms"`
 }

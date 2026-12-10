@@ -8,13 +8,13 @@ import (
 	"github.com/wquguru/buzzradar/server/internal/model"
 )
 
-const scanColumns = "id, radar_id, started_at, finished_at, calls, failed, posts, kept, topics, cost_micro, platforms, error"
+const scanColumns = "id, radar_id, started_at, finished_at, calls, failed, posts, kept, topics, cost_micro, platforms, error, llm_tokens, llm_cost_micro"
 
 func scanScan(row interface{ Scan(...any) error }) (model.Scan, error) {
 	var sc model.Scan
 	var platforms string
 	err := row.Scan(&sc.ID, &sc.RadarID, &sc.StartedAt, &sc.FinishedAt, &sc.Calls, &sc.Failed, &sc.Posts, &sc.Kept,
-		&sc.Topics, &sc.CostMicro, &platforms, &sc.Error)
+		&sc.Topics, &sc.CostMicro, &platforms, &sc.Error, &sc.LLMTokens, &sc.LLMCost)
 	sc.Platforms = platformCounts(platforms)
 	return sc, err
 }
@@ -29,8 +29,8 @@ func (s *Store) StartScan(ctx context.Context, radarID string, at int64) (int64,
 
 func (s *Store) FinishScan(ctx context.Context, sc model.Scan) error {
 	_, err := s.db.ExecContext(ctx, `UPDATE scans SET finished_at = ?, calls = ?, failed = ?, posts = ?, kept = ?, topics = ?,
-		cost_micro = ?, platforms = ?, error = ? WHERE id = ?`,
-		sc.FinishedAt, sc.Calls, sc.Failed, sc.Posts, sc.Kept, sc.Topics, sc.CostMicro, encode(sc.Platforms), sc.Error, sc.ID)
+		cost_micro = ?, platforms = ?, error = ?, llm_tokens = ?, llm_cost_micro = ? WHERE id = ?`,
+		sc.FinishedAt, sc.Calls, sc.Failed, sc.Posts, sc.Kept, sc.Topics, sc.CostMicro, encode(sc.Platforms), sc.Error, sc.LLMTokens, sc.LLMCost, sc.ID)
 	return err
 }
 

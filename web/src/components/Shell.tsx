@@ -12,6 +12,7 @@ const links = [
   { href: "/", label: "热门", icon: "flame", match: (p: string) => p === "/" || p.startsWith("/t/") },
   { href: "/timeline", label: "爆点记录", icon: "chart", match: (p: string) => p.startsWith("/timeline") },
   { href: "/radars", label: "关注面", icon: "radar", match: (p: string) => p.startsWith("/radars") },
+  { href: "/costs", label: "成本", icon: "coin", match: (p: string) => p.startsWith("/costs") },
   { href: "/connect", label: "接入", icon: "terminal", match: (p: string) => p.startsWith("/connect") },
 ];
 
@@ -74,7 +75,7 @@ export function MobileTabs() {
   const path = usePathname();
   return (
     <nav aria-label="主导航" className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 sm:hidden">
-      <ul className="grid grid-cols-4 gap-1 rounded-[22px] border border-line/80 bg-void/80 p-1.5 shadow-lift backdrop-blur-xl">
+      <ul className="grid grid-cols-5 gap-1 rounded-[22px] border border-line/80 bg-void/80 p-1.5 shadow-lift backdrop-blur-xl">
         {links.map((l) => {
           const on = l.match(path);
           return (

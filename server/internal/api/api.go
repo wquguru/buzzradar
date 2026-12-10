@@ -25,6 +25,7 @@ type Server struct {
 	AdminToken  string
 	Demo        bool
 	BudgetMicro int64
+	LLMModel    string
 	Now         func() time.Time
 	Log         *slog.Logger
 	Background  func(func())
@@ -45,6 +46,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/topics/{id}", s.topic)
 	mux.HandleFunc("GET /api/timeline", s.timeline)
 	mux.HandleFunc("GET /api/scans", s.scans)
+	mux.HandleFunc("GET /api/costs", s.costs)
 	mux.HandleFunc("GET /api/digest.md", s.digest)
 	mux.HandleFunc("GET /api/auth", s.admin(s.authCheck))
 	mux.HandleFunc("POST /api/radars", s.admin(s.createRadar))

@@ -235,6 +235,7 @@ func (s *Store) Prune(ctx context.Context, beforeMs int64) error {
 		"DELETE FROM topic_posts WHERE topic_id IN (SELECT id FROM topics WHERE last_seen < ?)",
 		"DELETE FROM topics WHERE last_seen < ?",
 		"DELETE FROM posts WHERE last_seen < ? AND id NOT IN (SELECT post_id FROM topic_posts)",
+		"DELETE FROM calls WHERE at < ?",
 	} {
 		if _, err := tx.ExecContext(ctx, q, beforeMs); err != nil {
 			return err

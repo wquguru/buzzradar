@@ -53,3 +53,15 @@ func TestCompleteErrors(t *testing.T) {
 		t.Fatalf("empty choices: %v", err)
 	}
 }
+
+func TestCompleteUsageReadsTokensAndCost(t *testing.T) {
+	c := serve(t, 200, `{"choices":[{"message":{"role":"assistant","content":"ok"}}],"usage":{"total_tokens":1234,"cost":0.000321}}`)
+	got, u, err := c.CompleteUsage(context.Background(), "s", "u")
+	if err != nil || got != "ok" || u.Tokens != 1234 || u.CostMicro != 321 {
+		t.Fatalf("got %q %+v %v", got, u, err)
+	}
+	bare := serve(t, 200, `{"choices":[{"message":{"role":"assistant","content":"ok"}}]}`)
+	if _, u, err := bare.CompleteUsage(context.Background(), "s", "u"); err != nil || u != (Usage{}) {
+		t.Fatalf("no usage block: %+v %v", u, err)
+	}
+}
