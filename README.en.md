@@ -41,6 +41,8 @@ make up
 
 The first scan starts within a minute; the three default focus areas take about three minutes.
 
+To go public without opening ports, create a Cloudflare tunnel whose public hostname points at `http://web:3000`, put its token in `CLOUDFLARE_TUNNEL_TOKEN`, and run `make tunnel`.
+
 ## What you get
 
 - **Trending** — a heat streamgraph up top where each ribbon is a topic (wider is hotter, click to open), then the hottest topic's curve and evidence, a rising-now list, and a grid of topic cards with heat, 48-hour growth and trend line. ⌘K searches topics from any page. Evidence posts and platform counts carry the official X / TikTok / Reddit / YouTube marks, and every focus area has its own icon (13 hand-drawn glyphs). Momentum (new / rising / steady / cooling) comes from heat snapshots, not from the model.

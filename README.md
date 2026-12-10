@@ -41,6 +41,8 @@ make up                   # docker compose up -d --build --wait
 
 首轮扫描在启动后一分钟内开始，三个默认关注面各跑一遍约 3 分钟。
 
+放到公网不用开端口：在 Cloudflare Zero Trust 建一条 tunnel，public hostname 指向 `http://web:3000`，把 token 填进 `.env` 的 `CLOUDFLARE_TUNNEL_TOKEN`，然后 `make tunnel`。
+
 <details><summary>不用 Docker 本地跑</summary>
 
 需要 Go 1.26、Node 26、pnpm 11。

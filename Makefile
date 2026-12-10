@@ -5,7 +5,7 @@ LINT_TOOLCHAIN ?= go1.26.2
 COMPOSE := docker compose
 DEMO_COMPOSE := docker compose -f compose.yaml -f deploy/compose.demo.yaml
 
-.PHONY: verify build test lint nocomment hooks up demo down logs scan digest dev
+.PHONY: tunnel verify build test lint nocomment hooks up demo down logs scan digest dev
 
 verify: build test lint
 
@@ -30,6 +30,10 @@ hooks:
 up:
 	$(COMPOSE) up -d --build --wait
 	@echo "radar: http://localhost:$${BUZZRADAR_PORT:-3000}"
+
+tunnel:
+	$(COMPOSE) --profile tunnel up -d --build --wait
+	@echo "radar is live through the Cloudflare tunnel; point its public hostname at http://web:3000"
 
 demo:
 	$(DEMO_COMPOSE) up -d --build --wait
