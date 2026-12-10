@@ -26,8 +26,8 @@ const MIN_WINDOW = 2 * HOUR;
 export function windowFor(topics: StreamTopic[], now: number): number {
   if (topics.length === 0) return MAX_WINDOW;
   const oldest = Math.min(...topics.map((t) => t.firstSeen));
-  const span = (now - oldest) * 1.25;
-  const hours = Math.ceil(Math.min(Math.max(span, MIN_WINDOW), MAX_WINDOW) / HOUR / 2) * 2;
+  const span = (now - oldest) * 1.08;
+  const hours = Math.ceil(Math.min(Math.max(span, MIN_WINDOW), MAX_WINDOW) / HOUR);
   return hours * HOUR;
 }
 

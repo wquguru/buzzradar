@@ -68,7 +68,7 @@ describe("windowFor", () => {
   it("fits young data, clamped between 2 and 48 hours", () => {
     expect(windowFor([], now)).toBe(48 * H);
     expect(windowFor([topic("a", 1, [1], now - H)], now)).toBe(2 * H);
-    expect(windowFor([topic("a", 1, [1], now - 8 * H)], now)).toBe(10 * H);
+    expect(windowFor([topic("a", 1, [1], now - 8 * H)], now)).toBe(9 * H);
     expect(windowFor([topic("a", 1, [1], now - 100 * H)], now)).toBe(48 * H);
   });
 });
