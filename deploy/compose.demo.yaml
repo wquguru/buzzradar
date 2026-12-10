@@ -1,0 +1,5 @@
+services:
+  server:
+    environment:
+      BUZZRADAR_DEMO: "1"
+      BUZZRADAR_DB: /data/demo.db

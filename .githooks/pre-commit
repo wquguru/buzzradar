@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if ! go run ./tools/nocomment -staged; then
+  echo "pre-commit: comments are not allowed; say it in names and tests instead." >&2
+  exit 1
+fi
+staged_go=$(git diff --cached --name-only --diff-filter=ACMR -- '*.go')
+if [ -n "$staged_go" ]; then
+  unformatted=$(gofmt -l $staged_go)
+  if [ -n "$unformatted" ]; then
+    echo "pre-commit: run gofmt -w on:" >&2
+    echo "$unformatted" >&2
+    exit 1
+  fi
+fi
+staged_web=$(git diff --cached --name-only --diff-filter=ACMR -- 'web/src/*')
+if [ -n "$staged_web" ]; then
+  (cd web && pnpm exec eslint --max-warnings=0 $(echo "$staged_web" | sed 's#^web/##' | grep -E '\.(ts|tsx|mjs)$' || true))
+fi
