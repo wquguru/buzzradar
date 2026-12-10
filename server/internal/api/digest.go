@@ -61,9 +61,20 @@ func renderDigest(topics []topicOut, now time.Time) string {
 		b.WriteString("还没有正在热的话题。\n")
 		return b.String()
 	}
+	var gaps []string
+	for i, t := range topics {
+		if t.ZhGap {
+			gaps = append(gaps, fmt.Sprintf("- %d. %s（%s，%d 帖，中文帖 0）", i+1, t.Title, momentumLabel[t.Momentum], t.Posts))
+		}
+	}
+	if len(gaps) > 0 {
+		b.WriteString("## 抢发：外网在升温，中文圈还没人写\n\n")
+		b.WriteString(strings.Join(gaps, "\n"))
+		b.WriteString("\n\n")
+	}
 	for i, t := range topics {
 		fmt.Fprintf(&b, "## %d. %s\n\n", i+1, t.Title)
-		fmt.Fprintf(&b, "- 热度 %d · %s · %s · %d 帖 / %d 位作者 · %s\n", t.Score, momentumLabel[t.Momentum], kindLabel[t.Kind], t.Posts, t.Authors, platformsLine(t.Platforms))
+		fmt.Fprintf(&b, "- 热度 %d · %s · %s · %d 帖 / %d 位作者 · %s · %s\n", t.Score, momentumLabel[t.Momentum], kindLabel[t.Kind], t.Posts, t.Authors, platformsLine(t.Platforms), zhLine(t))
 		if t.RadarName != "" {
 			fmt.Fprintf(&b, "- 雷达：%s\n", t.RadarName)
 		}
@@ -87,4 +98,11 @@ func platformsLine(m map[model.Platform]int64) string {
 		}
 	}
 	return strings.Join(parts, " / ")
+}
+
+func zhLine(t topicOut) string {
+	if t.ZhGap {
+		return "中文空白"
+	}
+	return fmt.Sprintf("中文帖 %d", t.ZhPosts)
 }

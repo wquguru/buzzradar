@@ -99,6 +99,7 @@ type Topic struct {
 	Posts     int64              `json:"posts"`
 	Authors   int64              `json:"authors"`
 	Platforms map[Platform]int64 `json:"platforms"`
+	ZhPosts   int64              `json:"zhPosts"`
 	FirstSeen int64              `json:"firstSeen"`
 	LastSeen  int64              `json:"lastSeen"`
 	UpdatedAt int64              `json:"updatedAt"`

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ago, compact } from "@/lib/format";
 import { growth, handles } from "@/lib/trend";
 import type { TopicDetail } from "@/lib/types";
-import { Growth, KindTag, MomentumBadge, RadarIcon } from "./bits";
+import { Growth, KindTag, MomentumBadge, ZhGapBadge, RadarIcon } from "./bits";
 import { PlatformIcon } from "./Icons";
 import { HeatChart } from "./HeatChart";
 
@@ -29,6 +29,7 @@ export function Featured({ detail, now }: { detail: TopicDetail; now: number }) 
         </div>
         <span className="hidden sm:block">
           <MomentumBadge momentum={t.momentum} />
+          <ZhGapBadge gap={t.zhGap} />
         </span>
       </div>
 

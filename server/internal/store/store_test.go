@@ -124,7 +124,7 @@ func TestRoundsTopicsSnapsAndPrune(t *testing.T) {
 	if err := st.UpsertPosts(ctx, posts); err != nil {
 		t.Fatal(err)
 	}
-	a := model.Topic{ID: "a", RadarID: "r", Title: "A", Kind: model.KindLaunch, Heat: 10, Posts: 2, FirstSeen: 100, LastSeen: 100,
+	a := model.Topic{ID: "a", RadarID: "r", Title: "A", Kind: model.KindLaunch, Heat: 10, Posts: 2, ZhPosts: 1, FirstSeen: 100, LastSeen: 100,
 		Platforms: map[model.Platform]int64{model.X: 2}}
 	b := model.Topic{ID: "b", RadarID: "q", Title: "B", Heat: 20, Posts: 1, FirstSeen: 100, LastSeen: 100}
 	if err := st.SaveRound(ctx, Round{At: 100, Topics: []model.Topic{a, b}, Links: map[string][]string{"a": {"x:1", "x:2"}, "b": {"x:3"}}}); err != nil {
@@ -135,7 +135,7 @@ func TestRoundsTopicsSnapsAndPrune(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, err := st.Topic(ctx, "a")
-	if err != nil || got.PeakHeat != 10 || got.PeakAt != 100 || got.Heat != 5 || got.Platforms[model.X] != 2 {
+	if err != nil || got.PeakHeat != 10 || got.PeakAt != 100 || got.Heat != 5 || got.Platforms[model.X] != 2 || got.ZhPosts != 1 {
 		t.Fatalf("topic a = %+v, %v", got, err)
 	}
 	board, _ := st.Topics(ctx, TopicFilter{SinceMs: 0})

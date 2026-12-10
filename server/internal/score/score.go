@@ -4,6 +4,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"unicode"
 
 	"github.com/wquguru/buzzradar/server/internal/model"
 )
@@ -61,6 +62,7 @@ type Stats struct {
 	Posts     int64
 	Authors   int64
 	Platforms map[model.Platform]int64
+	ZhPosts   int64
 }
 
 func TopicStats(posts []model.Post, nowMs int64) Stats {
@@ -73,6 +75,9 @@ func TopicStats(posts []model.Post, nowMs int64) Stats {
 		}
 		st.Posts++
 		st.Platforms[p.Platform]++
+		if Chinese(p.Text) {
+			st.ZhPosts++
+		}
 		authors[string(p.Platform)+":"+strings.ToLower(p.Author)] = true
 		scores = append(scores, PostScore(p, nowMs))
 	}
@@ -138,4 +143,31 @@ func Relative(heat, top float64) int {
 		return 0
 	}
 	return int(math.Round(math.Min(1, heat/top) * 100))
+}
+
+const minHanRunes = 4
+
+func Chinese(text string) bool {
+	han, kana := 0, 0
+	for _, r := range text {
+		switch {
+		case unicode.Is(unicode.Hiragana, r), unicode.Is(unicode.Katakana, r):
+			kana++
+		case unicode.Is(unicode.Han, r):
+			han++
+		}
+	}
+	return han >= minHanRunes && kana*4 < han
+}
+
+const (
+	gapMinPosts   = 3
+	gapMinAuthors = 2
+)
+
+func ChineseGap(t model.Topic, m model.Momentum) bool {
+	if m != model.MomentumNew && m != model.MomentumRising {
+		return false
+	}
+	return t.ZhPosts == 0 && t.Posts >= gapMinPosts && t.Authors >= gapMinAuthors
 }

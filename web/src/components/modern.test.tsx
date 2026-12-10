@@ -22,7 +22,7 @@ const H = 3600 * 1000;
 
 function topic(id: string, title: string, score: number): Topic {
   return {
-    id, radarId: "r", title, summary: `${title} 摘要`, angle: "", kind: "launch", heat: score / 10, peakHeat: 0, peakAt: 0, posts: 3, authors: 2, platforms: {},
+    id, radarId: "r", title, summary: `${title} 摘要`, angle: "", kind: "launch", heat: score / 10, peakHeat: 0, peakAt: 0, posts: 3, authors: 2, platforms: {}, zhPosts: 0, zhGap: false,
     firstSeen: 90 * H, lastSeen: 100 * H, updatedAt: 100 * H, score, momentum: "rising", spark: [1, 2, 3], top: [], radarName: "AI 创作", radarColor: "#ff2d87", radarIcon: "",
   };
 }

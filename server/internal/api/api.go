@@ -181,6 +181,7 @@ type topicOut struct {
 	model.Topic
 	Score      int            `json:"score"`
 	Momentum   model.Momentum `json:"momentum"`
+	ZhGap      bool           `json:"zhGap"`
 	Spark      []float64      `json:"spark"`
 	Top        []postOut      `json:"top"`
 	RadarName  string         `json:"radarName"`
@@ -247,6 +248,7 @@ func (s *Server) decorate(ctx context.Context, topics []model.Topic, topN int, r
 	for _, t := range topics {
 		o := topicOut{Topic: t, Score: score.Relative(t.Heat, top), Spark: []float64{}, Top: []postOut{},
 			Momentum: score.MomentumOf(t.FirstSeen, snaps[t.ID], t.Heat, nowMs)}
+		o.ZhGap = score.ChineseGap(t, o.Momentum)
 		for _, sn := range snaps[t.ID] {
 			o.Spark = append(o.Spark, sn.Heat)
 		}

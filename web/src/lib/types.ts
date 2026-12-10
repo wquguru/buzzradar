@@ -86,11 +86,13 @@ export interface Topic {
   posts: number;
   authors: number;
   platforms: Partial<Record<Platform, number>>;
+  zhPosts: number;
   firstSeen: number;
   lastSeen: number;
   updatedAt: number;
   score: number;
   momentum: Momentum;
+  zhGap: boolean;
   spark: number[];
   top: Post[];
   radarName: string;

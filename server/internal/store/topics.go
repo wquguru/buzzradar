@@ -11,7 +11,7 @@ import (
 
 const postColumns = "id, platform, url, author, author_name, followers, community, text, posted_at, likes, comments, shares, views, first_seen, last_seen"
 
-const topicColumns = "id, radar_id, title, summary, angle, kind, heat, peak_heat, peak_at, posts, authors, platforms, first_seen, last_seen, updated_at"
+const topicColumns = "id, radar_id, title, summary, angle, kind, heat, peak_heat, peak_at, posts, authors, platforms, zh_posts, first_seen, last_seen, updated_at"
 
 func scanPost(row interface{ Scan(...any) error }) (model.Post, error) {
 	var p model.Post
@@ -24,7 +24,7 @@ func scanTopic(row interface{ Scan(...any) error }) (model.Topic, error) {
 	var t model.Topic
 	var platforms string
 	err := row.Scan(&t.ID, &t.RadarID, &t.Title, &t.Summary, &t.Angle, &t.Kind, &t.Heat, &t.PeakHeat, &t.PeakAt,
-		&t.Posts, &t.Authors, &platforms, &t.FirstSeen, &t.LastSeen, &t.UpdatedAt)
+		&t.Posts, &t.Authors, &platforms, &t.ZhPosts, &t.FirstSeen, &t.LastSeen, &t.UpdatedAt)
 	t.Platforms = platformCounts(platforms)
 	return t, err
 }
@@ -202,13 +202,13 @@ func (s *Store) SaveRound(ctx context.Context, r Round) error {
 	}
 	defer func() { _ = tx.Rollback() }()
 	for _, t := range r.Topics {
-		if _, err := tx.ExecContext(ctx, `INSERT INTO topics(`+topicColumns+`) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+		if _, err := tx.ExecContext(ctx, `INSERT INTO topics(`+topicColumns+`) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 			ON CONFLICT(id) DO UPDATE SET title = excluded.title, summary = excluded.summary, angle = excluded.angle,
 			kind = excluded.kind, heat = excluded.heat, posts = excluded.posts, authors = excluded.authors,
-			platforms = excluded.platforms, last_seen = excluded.last_seen, updated_at = excluded.updated_at,
+			platforms = excluded.platforms, zh_posts = excluded.zh_posts, last_seen = excluded.last_seen, updated_at = excluded.updated_at,
 			peak_at = CASE WHEN excluded.heat > peak_heat THEN excluded.updated_at ELSE peak_at END,
 			peak_heat = MAX(peak_heat, excluded.heat)`,
-			t.ID, t.RadarID, t.Title, t.Summary, t.Angle, t.Kind, t.Heat, t.Heat, r.At, t.Posts, t.Authors, encode(t.Platforms),
+			t.ID, t.RadarID, t.Title, t.Summary, t.Angle, t.Kind, t.Heat, t.Heat, r.At, t.Posts, t.Authors, encode(t.Platforms), t.ZhPosts,
 			t.FirstSeen, t.LastSeen, r.At); err != nil {
 			return err
 		}

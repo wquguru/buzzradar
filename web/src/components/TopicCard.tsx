@@ -2,7 +2,7 @@ import Link from "next/link";
 import { compact } from "@/lib/format";
 import { growth } from "@/lib/trend";
 import type { Topic } from "@/lib/types";
-import { Growth, KindTag, MomentumBadge, PlatformChips, RadarTag, Sparkline } from "./bits";
+import { Growth, KindTag, MomentumBadge, ZhGapBadge, PlatformChips, RadarTag, Sparkline } from "./bits";
 import { PlatformIcon } from "./Icons";
 
 export function TopicCard({ topic, rank }: { topic: Topic; rank: number }) {
@@ -21,6 +21,7 @@ export function TopicCard({ topic, rank }: { topic: Topic; rank: number }) {
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <MomentumBadge momentum={topic.momentum} />
+          <ZhGapBadge gap={topic.zhGap} />
           <RadarTag name={topic.radarName} color={color} icon={topic.radarIcon} />
           <KindTag kind={topic.kind} />
         </div>

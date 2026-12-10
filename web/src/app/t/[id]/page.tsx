@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Growth, KindTag, MomentumBadge, PlatformChips, RadarIcon } from "@/components/bits";
+import { Growth, KindTag, MomentumBadge, ZhGapBadge, PlatformChips, RadarIcon } from "@/components/bits";
 import { PlatformStack } from "@/components/Icons";
 import { CopyButton } from "@/components/CopyButton";
 import { HeatChart } from "@/components/HeatChart";
@@ -73,6 +73,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
                 <span aria-hidden>·</span>
                 <span>{ago(t.firstSeen, now)}出现</span>
                 <MomentumBadge momentum={t.momentum} className="ml-1" />
+                <ZhGapBadge gap={t.zhGap} className="ml-1" />
               </div>
               <h1 className="display mt-1 text-[28px] font-semibold leading-tight sm:text-4xl">{t.title}</h1>
             </div>

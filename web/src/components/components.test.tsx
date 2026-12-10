@@ -13,8 +13,8 @@ afterEach(cleanup);
 
 const topic: Topic = {
   id: "t1", radarId: "r1", title: "Lumen-4 开源权重发布", summary: "大家在比本地跑分。", angle: "实测量化版速度", kind: "launch",
-  heat: 40, peakHeat: 40, peakAt: 0, posts: 12, authors: 9, platforms: { x: 8, reddit: 4 }, firstSeen: 0, lastSeen: 0, updatedAt: 0,
-  score: 100, momentum: "rising", spark: [10, 15, 20], radarName: "模型与产品", radarColor: "#2f7bff", radarIcon: "",
+  heat: 40, peakHeat: 40, peakAt: 0, posts: 12, authors: 9, platforms: { x: 8, reddit: 4 }, zhPosts: 0, firstSeen: 0, lastSeen: 0, updatedAt: 0,
+  score: 100, momentum: "rising", zhGap: true, spark: [10, 15, 20], radarName: "模型与产品", radarColor: "#2f7bff", radarIcon: "",
   top: [{ id: "x:1", platform: "x", url: "https://x.com/a/status/1", author: "alice", authorName: "", followers: 0, community: "", text: "weights are out", postedAt: 0, likes: 12000, comments: 0, shares: 0, views: 0, score: 3 }],
 };
 
@@ -62,6 +62,12 @@ describe("TopicCard", () => {
     expect(screen.getByText("+100%")).toBeTruthy();
     expect(screen.getByRole("link").getAttribute("href")).toBe("/t/t1");
     expect(screen.getByText("升温")).toBeTruthy();
+    expect(screen.getByText("中文空白")).toBeTruthy();
+  });
+
+  it("hides the gap badge once Chinese posts exist", () => {
+    render(<ol><TopicCard topic={{ ...topic, zhPosts: 2, zhGap: false }} rank={0} /></ol>);
+    expect(screen.queryByText("中文空白")).toBeNull();
   });
 });
 

@@ -118,3 +118,48 @@ func TestRelative(t *testing.T) {
 		t.Fatal("relative heat out of range")
 	}
 }
+
+func TestChinese(t *testing.T) {
+	cases := map[string]bool{
+		"OpenAI just shipped a new model": false,
+		"OpenAI 刚发布了新模型，大家怎么看":            true,
+		"Claude 太强": false,
+		"新しいモデルが発表されました。日本語の投稿です":             false,
+		"Sora 2 上线了 https://example.com 快去试试": true,
+	}
+	for text, want := range cases {
+		if got := Chinese(text); got != want {
+			t.Errorf("Chinese(%q) = %v, want %v", text, got, want)
+		}
+	}
+}
+
+func TestTopicStatsCountsChinesePosts(t *testing.T) {
+	now := 100 * hour
+	st := TopicStats([]model.Post{
+		{Platform: model.X, Author: "a", Likes: 1000, PostedAt: now, Text: "这个新模型真的很强"},
+		{Platform: model.Reddit, Author: "b", Likes: 300, PostedAt: now, Text: "this model is wild"},
+		{Platform: model.X, Author: "c", Likes: 900, PostedAt: now - 80*hour, Text: "过期的中文帖子不算"},
+	}, now)
+	if st.ZhPosts != 1 {
+		t.Fatalf("zh posts = %d, want 1", st.ZhPosts)
+	}
+}
+
+func TestChineseGap(t *testing.T) {
+	hot := model.Topic{Posts: 4, Authors: 3}
+	if !ChineseGap(hot, model.MomentumRising) || !ChineseGap(hot, model.MomentumNew) {
+		t.Fatal("rising topic with no Chinese posts is a gap")
+	}
+	if ChineseGap(hot, model.MomentumCooling) || ChineseGap(hot, model.MomentumSteady) {
+		t.Fatal("only new or rising topics are worth racing")
+	}
+	covered := hot
+	covered.ZhPosts = 1
+	if ChineseGap(covered, model.MomentumRising) {
+		t.Fatal("a Chinese post closes the gap")
+	}
+	if ChineseGap(model.Topic{Posts: 1, Authors: 1}, model.MomentumNew) {
+		t.Fatal("a single post is not a topic yet")
+	}
+}

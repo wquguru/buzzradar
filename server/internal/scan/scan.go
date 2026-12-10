@@ -271,7 +271,7 @@ func (s *Scanner) round(ctx context.Context, r model.Radar, now time.Time) (mode
 	for _, t := range round.topics {
 		members := round.members(t.ID, links, stored)
 		st := score.TopicStats(members, nowMs)
-		t.Heat, t.Posts, t.Authors, t.Platforms, t.UpdatedAt = st.Heat, st.Posts, st.Authors, st.Platforms, nowMs
+		t.Heat, t.Posts, t.Authors, t.Platforms, t.ZhPosts, t.UpdatedAt = st.Heat, st.Posts, st.Authors, st.Platforms, st.ZhPosts, nowMs
 		if t.Posts > 0 {
 			save.Topics = append(save.Topics, t)
 		}

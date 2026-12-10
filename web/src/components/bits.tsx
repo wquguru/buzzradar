@@ -19,6 +19,18 @@ export function MomentumBadge({ momentum, className }: { momentum: Momentum; cla
   );
 }
 
+export function ZhGapBadge({ gap, className }: { gap: boolean; className?: string }) {
+  if (!gap) return null;
+  return (
+    <span
+      title="外网在升温，中文圈还没有达到门槛的帖子：可以抢发"
+      className={clsx("inline-flex items-center rounded-md px-1.5 py-0.5 text-[12px] font-medium leading-4 text-accent bg-accent-soft ring-1 ring-accent/30", className)}
+    >
+      中文空白
+    </span>
+  );
+}
+
 export function KindTag({ kind }: { kind: Kind }) {
   return <span className="text-[13px] text-muted">{kindLabel[kind]}</span>;
 }
