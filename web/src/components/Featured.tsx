@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ago, compact } from "@/lib/format";
-import { platformDot, platformLabel } from "@/lib/labels";
 import { growth, handles } from "@/lib/trend";
 import type { TopicDetail } from "@/lib/types";
 import { Growth, KindTag, MomentumBadge, RadarIcon } from "./bits";
+import { PlatformIcon } from "./Icons";
 import { HeatChart } from "./HeatChart";
-import clsx from "clsx";
 
 export function Featured({ detail, now }: { detail: TopicDetail; now: number }) {
   const t = detail.topic;
@@ -15,7 +14,7 @@ export function Featured({ detail, now }: { detail: TopicDetail; now: number }) 
   return (
     <article className="panel overflow-hidden">
       <div className="flex items-start gap-4 p-5 pb-0 sm:p-6 sm:pb-0">
-        <RadarIcon name={t.radarName} color={color} size="lg" />
+        <RadarIcon name={t.radarName} color={color} icon={t.radarIcon} size="lg" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
             <span>{t.radarName}</span>
@@ -63,11 +62,11 @@ export function Featured({ detail, now }: { detail: TopicDetail; now: number }) 
             {detail.posts.slice(0, 3).map((p) => (
               <li key={p.id}>
                 <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex items-start gap-3 py-2.5">
-                  <span aria-hidden className={clsx("mt-1.5 size-1.5 shrink-0 rounded-full", platformDot[p.platform])} />
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-raised">
+                    <PlatformIcon platform={p.platform} className="size-3" />
+                  </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-muted">
-                      {platformLabel[p.platform]} · @{p.author}
-                    </span>
+                    <span className="block text-xs text-muted">@{p.author}</span>
                     <span className="line-clamp-1 text-sm text-soft group-hover:text-ink">{p.text}</span>
                   </span>
                   <span className="shrink-0 text-xs font-medium text-soft tabular">{compact(p.likes)} 赞</span>

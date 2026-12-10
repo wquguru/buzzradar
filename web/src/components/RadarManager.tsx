@@ -3,10 +3,13 @@
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ago, until, usd } from "@/lib/format";
-import { platformDot, platformLabel, platforms } from "@/lib/labels";
+import { glyphFor, glyphNames, glyphs } from "@/lib/glyphs";
+import { platformLabel, platforms } from "@/lib/labels";
 import { draftFrom, emptyDraft, intervals, monthlyCost, queryHint, swatches, toPayload, validateDraft, type RadarDraft } from "@/lib/radarForm";
 import type { Overview, Platform, RadarStatus } from "@/lib/types";
+import { PlatformIcon, RadarIcon } from "./Icons";
 
 const TOKEN_KEY = "buzzradar-admin-token";
 const listeners = new Set<() => void>();
@@ -108,7 +111,7 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
     router.refresh();
   }
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="editor-title">
       <form onSubmit={save} className="panel max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-b-none p-5 sm:rounded-b-[14px] sm:p-6">
         <div className="flex items-center justify-between">
@@ -128,11 +131,24 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
             <legend className="text-xs text-muted">颜色</legend>
             <div className="mt-2 flex gap-2">
               {swatches.map((c) => (
-                <button key={c} type="button" onClick={() => set({ color: c })} aria-label={`颜色 ${c}`} className={clsx("size-7 rounded-full border-2", d.color === c ? "border-ink" : "border-transparent")} style={{ background: c }} />
+                <button key={c} type="button" onClick={() => set({ color: c })} aria-label={`颜色 ${c}`} aria-pressed={d.color === c} className={clsx("size-7 rounded-full ring-offset-2 transition-shadow", d.color === c ? "ring-2 ring-ink" : "ring-0")} style={{ background: c }} />
               ))}
             </div>
           </fieldset>
         </div>
+        <fieldset className="mt-4">
+          <legend className="text-xs text-muted">图标</legend>
+          <div className="mt-2 grid w-fit grid-cols-7 gap-2">
+            {glyphNames.map((g) => {
+              const on = glyphFor(d.icon, `${d.name} ${d.focus}`) === g;
+              return (
+                <button key={g} type="button" onClick={() => set({ icon: g })} aria-label={`图标 ${glyphs[g].label}`} aria-pressed={on} title={glyphs[g].label} className={clsx("rounded-[12px] p-0.5 transition-all", on ? "ring-2 ring-ink" : "opacity-45 hover:opacity-100")}>
+                  <RadarIcon name="" color={d.color} icon={g} size="md" />
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
         <label className="mt-4 block">
           <span className="text-xs text-muted">关心什么（模型据此判断帖子是否相关、给出可写角度）</span>
           <textarea value={d.focus} onChange={(e) => set({ focus: e.target.value })} rows={2} maxLength={400} placeholder="例如：独立开发者的新产品发布、收入公开、增长打法" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-accent/60" />
@@ -147,13 +163,13 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
           <ul className="mt-2 space-y-2">
             {d.queries.map((q, i) => (
               <li key={i} className="flex gap-2">
-                <select value={q.platform} onChange={(e) => setQuery(i, { platform: e.target.value as Platform })} aria-label="平台" className="rounded-lg border border-line bg-void px-2 py-2 text-sm outline-none focus:border-accent/60">
+                <div role="radiogroup" aria-label="平台" className="flex shrink-0 rounded-lg border border-line bg-void p-0.5">
                   {platforms.map((p) => (
-                    <option key={p} value={p}>
-                      {platformLabel[p]}
-                    </option>
+                    <button key={p} type="button" role="radio" aria-checked={q.platform === p} aria-label={platformLabel[p]} title={platformLabel[p]} onClick={() => setQuery(i, { platform: p as Platform })} className={clsx("grid size-8 place-items-center rounded-md transition-all", q.platform === p ? "bg-raised shadow-card" : "opacity-35 grayscale hover:opacity-80 hover:grayscale-0")}>
+                      <PlatformIcon platform={p} className="size-4" />
+                    </button>
                   ))}
-                </select>
+                </div>
                 <input value={q.query} onChange={(e) => setQuery(i, { query: e.target.value })} placeholder={queryHint[q.platform]} aria-label="搜索词" className="min-w-0 flex-1 rounded-lg border border-line bg-void px-3 py-2 font-mono text-xs outline-none focus:border-accent/60" />
                 <button type="button" onClick={() => set({ queries: d.queries.filter((_, j) => j !== i) })} aria-label="删除这条" className="rounded-lg px-2 text-muted hover:text-down">
                   ✕
@@ -201,7 +217,8 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
           </div>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -225,12 +242,11 @@ function RadarCard({ r, now, token, ready, onEdit }: { r: RadarStatus; now: numb
   const last = r.lastScan;
   return (
     <li className="panel relative overflow-hidden p-5">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: r.color }} />
       {scanning ? <span aria-hidden className="absolute inset-x-0 top-0 h-1 animate-pulse bg-ink/20" /> : null}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="flex items-center gap-2 text-lg font-semibold">
-            <span aria-hidden className="size-2.5 rounded-full" style={{ background: r.color }} />
+          <h3 className="flex items-center gap-3 text-lg font-semibold">
+            <RadarIcon name={r.name} color={r.color} icon={r.icon} size="md" />
             {r.name}
             {!r.enabled ? <span className="rounded-full bg-raised px-2 py-0.5 text-[11px] font-normal text-muted">已暂停</span> : null}
           </h3>
@@ -259,7 +275,7 @@ function RadarCard({ r, now, token, ready, onEdit }: { r: RadarStatus; now: numb
       <ul className="mt-4 flex flex-wrap gap-1.5">
         {r.queries.map((q, i) => (
           <li key={i} className="flex max-w-full items-center gap-1.5 rounded-md border border-line bg-raised px-2 py-1 font-mono text-[11px] text-soft">
-            <span aria-hidden className={clsx("size-1.5 shrink-0 rounded-full", platformDot[q.platform])} />
+            <PlatformIcon platform={q.platform} className="size-3" />
             <span className="truncate">{q.platform === "reddit" ? `r/${q.query}` : q.query}</span>
           </li>
         ))}

@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { Growth, Sparkline } from "@/components/bits";
+import { PlatformIcon, RadarIcon } from "@/components/Icons";
 import { PaletteButton } from "@/components/CommandPalette";
 import { CountUp } from "@/components/CountUp";
 import { Featured } from "@/components/Featured";
@@ -10,7 +11,7 @@ import { StreamHero } from "@/components/StreamHero";
 import { TopicCard } from "@/components/TopicCard";
 import { getBoard, getOverview, getTopic } from "@/lib/api";
 import { compact, usd } from "@/lib/format";
-import { kindLabel, kinds } from "@/lib/labels";
+import { kindLabel, kinds, platformLabel, platforms } from "@/lib/labels";
 import { growth, movers } from "@/lib/trend";
 import type { Kind, RadarStatus, Topic } from "@/lib/types";
 
@@ -25,7 +26,7 @@ function href(radar: string | undefined, kind: string | undefined) {
 }
 
 function CategoryBar({ radars, radar, kind }: { radars: RadarStatus[]; radar?: string; kind?: Kind }) {
-  const items = [{ id: undefined as string | undefined, name: "全部", color: "", topics: radars.reduce((n, r) => n + r.topics, 0) }, ...radars];
+  const items = [{ id: undefined as string | undefined, name: "全部", color: "", icon: "", topics: radars.reduce((n, r) => n + r.topics, 0) }, ...radars];
   return (
     <div className="no-scrollbar -mx-4 flex gap-6 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0">
       {items.map((r) => {
@@ -37,7 +38,7 @@ function CategoryBar({ radars, radar, kind }: { radars: RadarStatus[]; radar?: s
             scroll={false}
             className={clsx("relative flex shrink-0 items-center gap-2 py-3 text-[15px] font-medium transition-colors", on ? "text-ink" : "text-muted hover:text-ink")}
           >
-            {r.color ? <span aria-hidden className="size-2 rounded-full" style={{ background: r.color }} /> : null}
+            {r.color ? <RadarIcon name={r.name} color={r.color} icon={r.icon} size="xs" /> : null}
             {r.name}
             <span className="text-[13px] font-normal text-faint tabular">{r.topics}</span>
             {on ? <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-ink" /> : null}
@@ -67,7 +68,7 @@ function Movers({ topics }: { topics: Topic[] }) {
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-1 text-[15px] text-ink">{t.title}</span>
                 <span className="flex items-center gap-1.5 text-xs text-muted">
-                  <span aria-hidden className="size-1.5 rounded-full" style={{ background: t.radarColor }} />
+                  <RadarIcon name={t.radarName} color={t.radarColor} icon={t.radarIcon} size="xs" />
                   {t.radarName} · {t.posts} 帖
                 </span>
               </span>
@@ -150,6 +151,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             看正在冒头的事 <span aria-hidden>↓</span>
           </a>
           <PaletteButton className="py-3 text-[15px]" />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-6">
+          <span className="hidden text-[13px] text-faint sm:inline">每轮扫描</span>
+          {platforms.map((p) => (
+            <span key={p} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink sm:gap-2 sm:text-[15px]">
+              <PlatformIcon platform={p} className="size-[18px]" mono={p === "x" || p === "tiktok"} />
+              {platformLabel[p]}
+            </span>
+          ))}
         </div>
         <div className="mt-14 xl:mr-72">
           <StreamHero topics={all.topics} now={now} />

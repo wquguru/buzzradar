@@ -60,6 +60,7 @@ type Radar struct {
 	Name        string   `json:"name"`
 	Focus       string   `json:"focus"`
 	Color       string   `json:"color"`
+	Icon        string   `json:"icon"`
 	Queries     []Query  `json:"queries"`
 	Exclude     []string `json:"exclude"`
 	Enabled     bool     `json:"enabled"`

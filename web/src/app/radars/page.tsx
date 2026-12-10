@@ -4,6 +4,7 @@ import { Unreachable } from "@/components/States";
 import { getOverview, getScans } from "@/lib/api";
 import { ago, usd } from "@/lib/format";
 import { platformLabel, platformParts } from "@/lib/labels";
+import { RadarIcon } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -63,7 +64,7 @@ export default async function RadarsPage() {
                   <td className="whitespace-nowrap px-4 py-2.5 text-soft">{ago(s.startedAt, overview.now)}</td>
                   <td className="whitespace-nowrap px-4 py-2.5">
                     <span className="inline-flex items-center gap-2 text-soft">
-                      <span aria-hidden className="size-1.5 rounded-full" style={{ background: names[s.radarId]?.color }} />
+                      {names[s.radarId] ? <RadarIcon name={names[s.radarId].name} color={names[s.radarId].color} icon={names[s.radarId].icon} size="xs" /> : null}
                       {names[s.radarId]?.name ?? s.radarId}
                     </span>
                   </td>

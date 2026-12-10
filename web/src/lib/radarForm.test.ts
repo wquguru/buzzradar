@@ -21,7 +21,7 @@ describe("radar form", () => {
   });
 
   it("round-trips an existing radar", () => {
-    const d = draftFrom({ id: "r", name: "R", focus: "f", color: "#ffffff", queries: [{ platform: "youtube", query: "ai" }], exclude: ["a", "b"], enabled: false, intervalMin: 60, createdAt: 1 });
+    const d = draftFrom({ id: "r", name: "R", focus: "f", color: "#ffffff", icon: "film", queries: [{ platform: "youtube", query: "ai" }], exclude: ["a", "b"], enabled: false, intervalMin: 60, createdAt: 1 });
     expect(d.exclude).toBe("a, b");
     expect(toPayload(d).exclude).toEqual(["a", "b"]);
     expect(d.enabled).toBe(false);

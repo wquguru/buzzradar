@@ -9,13 +9,13 @@ import (
 	"github.com/wquguru/buzzradar/server/internal/model"
 )
 
-const radarColumns = "id, name, focus, color, queries, exclude, enabled, interval_min, created_at"
+const radarColumns = "id, name, focus, color, icon, queries, exclude, enabled, interval_min, created_at"
 
 func scanRadar(row interface{ Scan(...any) error }) (model.Radar, error) {
 	var r model.Radar
 	var queries, exclude string
 	var enabled int
-	if err := row.Scan(&r.ID, &r.Name, &r.Focus, &r.Color, &queries, &exclude, &enabled, &r.IntervalMin, &r.CreatedAt); err != nil {
+	if err := row.Scan(&r.ID, &r.Name, &r.Focus, &r.Color, &r.Icon, &queries, &exclude, &enabled, &r.IntervalMin, &r.CreatedAt); err != nil {
 		return r, err
 	}
 	r.Enabled = enabled == 1
@@ -61,11 +61,11 @@ func (s *Store) SaveRadar(ctx context.Context, r model.Radar) error {
 	if r.Enabled {
 		enabled = 1
 	}
-	_, err := s.db.ExecContext(ctx, `INSERT INTO radars(id, name, focus, color, queries, exclude, enabled, interval_min, position, created_at)
-		VALUES(?, ?, ?, ?, ?, ?, ?, ?, (SELECT COUNT(*) FROM radars), ?)
-		ON CONFLICT(id) DO UPDATE SET name = excluded.name, focus = excluded.focus, color = excluded.color,
+	_, err := s.db.ExecContext(ctx, `INSERT INTO radars(id, name, focus, color, icon, queries, exclude, enabled, interval_min, position, created_at)
+		VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT COUNT(*) FROM radars), ?)
+		ON CONFLICT(id) DO UPDATE SET name = excluded.name, focus = excluded.focus, color = excluded.color, icon = excluded.icon,
 		queries = excluded.queries, exclude = excluded.exclude, enabled = excluded.enabled, interval_min = excluded.interval_min`,
-		r.ID, r.Name, r.Focus, r.Color, encode(r.Queries), encode(r.Exclude), enabled, r.IntervalMin, r.CreatedAt)
+		r.ID, r.Name, r.Focus, r.Color, r.Icon, encode(r.Queries), encode(r.Exclude), enabled, r.IntervalMin, r.CreatedAt)
 	return err
 }
 

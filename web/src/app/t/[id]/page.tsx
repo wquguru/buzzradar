@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Growth, KindTag, MomentumBadge, PlatformChips, RadarIcon } from "@/components/bits";
+import { PlatformStack } from "@/components/Icons";
 import { CopyButton } from "@/components/CopyButton";
 import { HeatChart } from "@/components/HeatChart";
 import { PostItem } from "@/components/PostItem";
@@ -61,7 +62,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0">
           <header className="flex items-start gap-4">
-            <RadarIcon name={t.radarName} color={color} size="lg" />
+            <RadarIcon name={t.radarName} color={color} icon={t.radarIcon} size="lg" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
                 <Link href={`/?radar=${t.radarId}`} className="hover:text-ink">
@@ -139,7 +140,8 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
                   <li key={r.id}>
                     <Link href={`/t/${r.id}`} className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-raised">
                       <span className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-soft group-hover:text-ink">{r.title}</span>
-                      <span className="shrink-0 text-base font-semibold text-accent tabular">{r.score}</span>
+                      <PlatformStack counts={r.platforms} />
+                      <span className="w-8 shrink-0 text-right text-base font-semibold text-accent tabular">{r.score}</span>
                     </Link>
                   </li>
                 ))}

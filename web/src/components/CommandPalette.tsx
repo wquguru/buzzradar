@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Board, Topic } from "@/lib/types";
+import { RadarIcon } from "./Icons";
 
 interface Item {
   id: string;
@@ -11,6 +12,8 @@ interface Item {
   hint: string;
   href: string;
   color?: string;
+  icon?: string;
+  radar?: string;
   score?: number;
 }
 
@@ -28,7 +31,7 @@ export function match(items: Item[], q: string): Item[] {
 }
 
 function toItems(topics: Topic[]): Item[] {
-  return topics.map((t) => ({ id: t.id, label: t.title, hint: `${t.radarName} · ${t.summary}`, href: `/t/${t.id}`, color: t.radarColor, score: t.score }));
+  return topics.map((t) => ({ id: t.id, label: t.title, hint: `${t.radarName} · ${t.summary}`, href: `/t/${t.id}`, color: t.radarColor, icon: t.radarIcon, radar: t.radarName, score: t.score }));
 }
 
 export function CommandPalette() {
@@ -121,7 +124,7 @@ export function CommandPalette() {
                 onClick={() => go(it)}
                 className={clsx("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left", i === sel ? "bg-raised" : "")}
               >
-                {it.color ? <span className="size-2 shrink-0 rounded-full" style={{ background: it.color }} /> : <span className="size-2 shrink-0 rounded-full border border-line-strong" />}
+                {it.color ? <RadarIcon name={it.radar ?? ""} color={it.color} icon={it.icon} size="sm" /> : <span className="grid size-6 shrink-0 place-items-center rounded-[7px] bg-raised text-xs text-muted">↗</span>}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-ink">{it.label}</span>
                   <span className="block truncate text-xs text-muted">{it.hint}</span>

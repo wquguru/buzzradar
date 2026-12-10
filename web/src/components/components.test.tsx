@@ -14,7 +14,7 @@ afterEach(cleanup);
 const topic: Topic = {
   id: "t1", radarId: "r1", title: "Lumen-4 开源权重发布", summary: "大家在比本地跑分。", angle: "实测量化版速度", kind: "launch",
   heat: 40, peakHeat: 40, peakAt: 0, posts: 12, authors: 9, platforms: { x: 8, reddit: 4 }, firstSeen: 0, lastSeen: 0, updatedAt: 0,
-  score: 100, momentum: "rising", spark: [10, 15, 20], radarName: "模型与产品", radarColor: "#2f7bff",
+  score: 100, momentum: "rising", spark: [10, 15, 20], radarName: "模型与产品", radarColor: "#2f7bff", radarIcon: "",
   top: [{ id: "x:1", platform: "x", url: "https://x.com/a/status/1", author: "alice", authorName: "", followers: 0, community: "", text: "weights are out", postedAt: 0, likes: 12000, comments: 0, shares: 0, views: 0, score: 3 }],
 };
 
@@ -36,12 +36,13 @@ describe("bits", () => {
       </div>,
     );
     expect(screen.getByText("新起")).toBeTruthy();
-    expect(screen.getByText("X 3")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "X" })).toBeTruthy();
+    expect(screen.getByTitle("X").textContent).toBe("3");
     expect(screen.queryByText(/TikTok/)).toBeNull();
     expect(screen.getByText("1.5k")).toBeTruthy();
     expect(screen.getByText("赞同")).toBeTruthy();
     expect(screen.getByText("+35%").className).toContain("text-up");
-    expect(screen.getByText("创")).toBeTruthy();
+    expect(document.querySelector("[data-glyph=\"sparkles\"] svg path")).toBeTruthy();
   });
 
   it("draws nothing for an empty sparkline", () => {
@@ -70,7 +71,8 @@ describe("Featured", () => {
     expect(screen.getByText("实测量化版速度")).toBeTruthy();
     expect(screen.getByText("weights are out")).toBeTruthy();
     expect(screen.getByText("12k 赞")).toBeTruthy();
-    expect(screen.getByText("@alice")).toBeTruthy();
+    expect(screen.getAllByText("@alice").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("img", { name: "X" }).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: "话题热度走势" })).toBeTruthy();
   });
 });

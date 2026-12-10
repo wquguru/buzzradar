@@ -43,7 +43,7 @@ The first scan starts within a minute; the three default focus areas take about 
 
 ## What you get
 
-- **Trending** — a heat streamgraph up top where each ribbon is a topic (wider is hotter, click to open), then the hottest topic's curve and evidence, a rising-now list, and a grid of topic cards with heat, 48-hour growth and trend line. ⌘K searches topics from any page. Momentum (new / rising / steady / cooling) comes from heat snapshots, not from the model.
+- **Trending** — a heat streamgraph up top where each ribbon is a topic (wider is hotter, click to open), then the hottest topic's curve and evidence, a rising-now list, and a grid of topic cards with heat, 48-hour growth and trend line. ⌘K searches topics from any page. Evidence posts and platform counts carry the official X / TikTok / Reddit / YouTube marks, and every focus area has its own icon (13 hand-drawn glyphs). Momentum (new / rising / steady / cooling) comes from heat snapshots, not from the model.
 - **Topic page** — what happened, a writing angle, the heat curve, and evidence posts ranked by engagement. One click copies a brief.
 - **Burst log** — every topic that broke out in the last 14 days: when, how hot, for how long.
 - **Agent Skill + Markdown digest** — let Claude Code or Codex read the radar for you.

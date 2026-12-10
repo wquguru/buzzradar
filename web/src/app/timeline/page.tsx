@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import clsx from "clsx";
 import Link from "next/link";
 import { PlatformChips } from "@/components/bits";
+import { RadarIcon } from "@/components/Icons";
 import { Unreachable } from "@/components/States";
 import { getOverview, getTimeline } from "@/lib/api";
 import { ago, clock, dayLabel, weekday } from "@/lib/format";
@@ -47,7 +48,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          {[{ id: undefined as string | undefined, name: "全部关注面", color: "" }, ...overview.radars].map((r) => (
+          {[{ id: undefined as string | undefined, name: "全部关注面", color: "", icon: "" }, ...overview.radars].map((r) => (
             <Link
               key={r.id ?? "all"}
               href={r.id ? `/timeline?radar=${r.id}` : "/timeline"}
@@ -56,7 +57,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
                 radar === r.id ? "border-ink bg-ink text-white" : "border-line text-soft hover:border-line-strong",
               )}
             >
-              {r.color ? <span aria-hidden className="size-2 rounded-full" style={{ background: r.color }} /> : null}
+              {r.color ? <RadarIcon name={r.name} color={r.color} icon={r.icon} size="xs" /> : null}
               {r.name}
             </Link>
           ))}
@@ -130,7 +131,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
                       <div className="min-w-0">
                         <div className="text-[16px] font-medium leading-snug text-ink">{b.title}</div>
                         <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
-                          <span aria-hidden className="size-1.5 rounded-full" style={{ background: b.radarColor }} />
+                          <RadarIcon name={b.radarName} color={b.radarColor} icon={b.radarIcon} size="xs" />
                           {b.radarName}
                         </div>
                       </div>

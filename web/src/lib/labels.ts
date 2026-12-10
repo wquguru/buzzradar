@@ -40,13 +40,6 @@ export const platformLabel: Record<Platform, string> = {
 
 export const platforms: Platform[] = ["x", "tiktok", "reddit", "youtube"];
 
-export const platformDot: Record<Platform, string> = {
-  x: "bg-x",
-  tiktok: "bg-tiktok",
-  reddit: "bg-reddit",
-  youtube: "bg-youtube",
-};
-
 export function platformParts(counts: Partial<Record<Platform, number>>): { platform: Platform; count: number }[] {
   return platforms.filter((p) => (counts[p] ?? 0) > 0).map((p) => ({ platform: p, count: counts[p] ?? 0 }));
 }

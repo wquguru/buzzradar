@@ -183,6 +183,7 @@ type topicOut struct {
 	Top        []postOut      `json:"top"`
 	RadarName  string         `json:"radarName"`
 	RadarColor string         `json:"radarColor"`
+	RadarIcon  string         `json:"radarIcon"`
 }
 
 type boardOut struct {
@@ -197,6 +198,7 @@ type boardOut struct {
 type radarMi struct {
 	Name  string `json:"name"`
 	Color string `json:"color"`
+	Icon  string `json:"icon"`
 }
 
 func (s *Server) radarIndex(ctx context.Context) (map[string]radarMi, error) {
@@ -206,7 +208,7 @@ func (s *Server) radarIndex(ctx context.Context) (map[string]radarMi, error) {
 	}
 	out := map[string]radarMi{}
 	for _, r := range radars {
-		out[r.ID] = radarMi{Name: r.Name, Color: r.Color}
+		out[r.ID] = radarMi{Name: r.Name, Color: r.Color, Icon: r.Icon}
 	}
 	return out, nil
 }
@@ -247,7 +249,7 @@ func (s *Server) decorate(ctx context.Context, topics []model.Topic, topN int, r
 			o.Spark = append(o.Spark, sn.Heat)
 		}
 		if rd, ok := radars[t.RadarID]; ok {
-			o.RadarName, o.RadarColor = rd.Name, rd.Color
+			o.RadarName, o.RadarColor, o.RadarIcon = rd.Name, rd.Color, rd.Icon
 		}
 		var members []model.Post
 		for _, pid := range links[t.ID] {
@@ -437,6 +439,8 @@ var slugRe = regexp.MustCompile(`[^a-z0-9]+`)
 
 var colorRe = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
 
+var iconRe = regexp.MustCompile(`^[a-z][a-z0-9-]{0,23}$`)
+
 func slugify(s string) string {
 	return strings.Trim(slugRe.ReplaceAllString(strings.ToLower(s), "-"), "-")
 }
@@ -455,6 +459,9 @@ func validateRadar(rd *model.Radar) string {
 	}
 	if !colorRe.MatchString(rd.Color) {
 		return "color must look like #12abef"
+	}
+	if rd.Icon != "" && !iconRe.MatchString(rd.Icon) {
+		return "icon must be a short lowercase name"
 	}
 	var qs []model.Query
 	for _, q := range rd.Queries {

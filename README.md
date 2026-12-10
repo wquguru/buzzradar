@@ -56,7 +56,7 @@ cd web && pnpm install && pnpm dev                         # :3000
 
 你会得到：
 
-- 一个热门首页：顶部是热度河流图，每条彩带是一个话题，越宽越热，点一下直接进话题；下面是最热话题的曲线和证据、「正在冒头」榜单和按热度排好的话题卡片（热度、48 小时增长、走势）。⌘K 随时搜话题。势头（新起 / 升温 / 平稳 / 降温）按热度快照算，不靠模型拍脑袋。
+- 一个热门首页：顶部是热度河流图，每条彩带是一个话题，越宽越热，点一下直接进话题；下面是最热话题的曲线和证据、「正在冒头」榜单和按热度排好的话题卡片（热度、48 小时增长、走势）。⌘K 随时搜话题。证据帖、平台分布都用 X / TikTok / Reddit / YouTube 的官方标识，每个关注面有自己的图标（13 个手绘图标可选）。势头（新起 / 升温 / 平稳 / 降温）按热度快照算，不靠模型拍脑袋。
 - 每个话题一页：一句话是什么、可写角度、热度曲线、按互动排序的证据帖，一键复制选题简报。
 - 爆点记录：过去 14 天每次冒头的话题，什么时候出现、热到多高、热了多久。
 - 一个 Agent Skill 和一份 Markdown 摘要接口，让 Claude Code / Codex 直接替你读雷达。
@@ -85,6 +85,10 @@ cd web && pnpm install && pnpm dev                         # :3000
 <tr>
 <td width="50%" valign="top"><img src="docs/media/timeline.png"><br><b>爆点记录</b> · 每天冒出几个话题，热到多高、热了多久</td>
 <td width="50%" valign="top"><img src="docs/media/radars.png"><br><b>关注面</b> · 搜索、节奏、每轮与每月预估花费</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/editor.png"><br><b>编辑关注面</b> · 选图标和颜色，每条搜索点平台标识切换</td>
+<td width="50%" valign="top"><img src="docs/media/connect.png"><br><b>接入</b> · Skill、API、CLI</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/media/real-home.png"><br><b>真实数据</b> · 第一轮扫描后的首页，58 个话题；河流图的时间窗随数据自动伸缩</td>

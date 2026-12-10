@@ -1,3 +1,4 @@
+import { glyphFor } from "./glyphs";
 import type { Platform, Query, Radar } from "./types";
 
 export interface RadarDraft {
@@ -5,6 +6,7 @@ export interface RadarDraft {
   name: string;
   focus: string;
   color: string;
+  icon: string;
   intervalMin: number;
   enabled: boolean;
   queries: Query[];
@@ -23,11 +25,11 @@ export const queryHint: Record<Platform, string> = {
 };
 
 export function emptyDraft(): RadarDraft {
-  return { name: "", focus: "", color: swatches[3], intervalMin: 180, enabled: true, queries: [{ platform: "x", query: "" }], exclude: "" };
+  return { name: "", focus: "", color: swatches[3], icon: "", intervalMin: 180, enabled: true, queries: [{ platform: "x", query: "" }], exclude: "" };
 }
 
 export function draftFrom(r: Radar): RadarDraft {
-  return { id: r.id, name: r.name, focus: r.focus, color: r.color, intervalMin: r.intervalMin, enabled: r.enabled, queries: r.queries.map((q) => ({ ...q })), exclude: r.exclude.join(", ") };
+  return { id: r.id, name: r.name, focus: r.focus, color: r.color, icon: r.icon, intervalMin: r.intervalMin, enabled: r.enabled, queries: r.queries.map((q) => ({ ...q })), exclude: r.exclude.join(", ") };
 }
 
 export function toPayload(d: RadarDraft) {
@@ -35,6 +37,7 @@ export function toPayload(d: RadarDraft) {
     name: d.name.trim(),
     focus: d.focus.trim(),
     color: d.color,
+    icon: glyphFor(d.icon, `${d.name} ${d.focus}`),
     intervalMin: d.intervalMin,
     enabled: d.enabled,
     queries: d.queries.map((q) => ({ platform: q.platform, query: q.query.trim() })).filter((q) => q.query),

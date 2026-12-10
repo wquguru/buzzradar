@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { compact } from "@/lib/format";
-import { platformLabel } from "@/lib/labels";
 import { growth } from "@/lib/trend";
 import type { Topic } from "@/lib/types";
 import { Growth, KindTag, MomentumBadge, PlatformChips, RadarTag, Sparkline } from "./bits";
+import { PlatformIcon } from "./Icons";
 
 export function TopicCard({ topic, rank }: { topic: Topic; rank: number }) {
   const color = topic.radarColor || "var(--color-accent)";
@@ -27,7 +27,7 @@ export function TopicCard({ topic, rank }: { topic: Topic; rank: number }) {
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <MomentumBadge momentum={topic.momentum} />
-          <RadarTag name={topic.radarName} color={color} />
+          <RadarTag name={topic.radarName} color={color} icon={topic.radarIcon} />
           <KindTag kind={topic.kind} />
         </div>
         <div className="mt-4">
@@ -36,8 +36,8 @@ export function TopicCard({ topic, rank }: { topic: Topic; rank: number }) {
           ) : lead ? (
             <blockquote className="flex h-[92px] flex-col justify-center rounded-lg bg-subtle px-3.5">
               <span className="line-clamp-2 text-[13px] leading-relaxed text-soft">“{lead.text}”</span>
-              <span className="mt-1 text-xs text-muted tabular">
-                {platformLabel[lead.platform]} · @{lead.author} · {compact(lead.likes)} 赞
+              <span className="mt-1 flex items-center gap-1.5 text-xs text-muted tabular">
+                <PlatformIcon platform={lead.platform} className="size-3" />@{lead.author} · {compact(lead.likes)} 赞
               </span>
             </blockquote>
           ) : null}

@@ -214,6 +214,7 @@ func TestRadarLifecycle(t *testing.T) {
 		"no queries":    `{"name":"n","focus":"f","queries":[]}`,
 		"bad platform":  `{"name":"n","focus":"f","queries":[{"platform":"myspace","query":"q"}]}`,
 		"bad color":     `{"name":"n","focus":"f","color":"red","queries":[{"platform":"x","query":"q"}]}`,
+		"bad icon":      `{"name":"n","focus":"f","icon":"<svg>","queries":[{"platform":"x","query":"q"}]}`,
 		"bad interval":  `{"name":"n","focus":"f","intervalMin":5,"queries":[{"platform":"x","query":"q"}]}`,
 		"unknown field": `{"name":"n","focus":"f","bogus":1,"queries":[{"platform":"x","query":"q"}]}`,
 		"not json":      `{`,
@@ -223,10 +224,10 @@ func TestRadarLifecycle(t *testing.T) {
 			t.Errorf("%s = %d", name, rec.Code)
 		}
 	}
-	upd := `{"name":"Indie","focus":"独立开发","color":"#112233","enabled":false,"intervalMin":60,"queries":[{"platform":"x","query":"q"}]}`
+	upd := `{"name":"Indie","focus":"独立开发","color":"#112233","icon":"rocket","enabled":false,"intervalMin":60,"queries":[{"platform":"x","query":"q"}]}`
 	rec = h.do("PUT", "/api/radars/indie-hackers", "secret", upd)
 	got := decode[model.Radar](t, rec)
-	if rec.Code != 200 || got.Name != "Indie" || got.Enabled || got.CreatedAt != created.CreatedAt {
+	if rec.Code != 200 || got.Name != "Indie" || got.Icon != "rocket" || got.Enabled || got.CreatedAt != created.CreatedAt {
 		t.Fatalf("update = %d %+v", rec.Code, got)
 	}
 	if rec := h.do("PUT", "/api/radars/nope", "secret", upd); rec.Code != 404 {

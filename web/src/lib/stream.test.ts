@@ -8,7 +8,7 @@ const now = 100 * H;
 function topic(id: string, score: number, spark: number[], firstSeen: number): Topic {
   return {
     id, radarId: "r", title: id, summary: "", angle: "", kind: "launch", heat: spark[spark.length - 1] ?? 0, peakHeat: 0, peakAt: 0, posts: 1, authors: 1,
-    platforms: {}, firstSeen, lastSeen: now, updatedAt: now, score, momentum: "rising", spark, top: [], radarName: "R", radarColor: "#000000",
+    platforms: {}, firstSeen, lastSeen: now, updatedAt: now, score, momentum: "rising", spark, top: [], radarName: "R", radarColor: "#000000", radarIcon: "",
   };
 }
 

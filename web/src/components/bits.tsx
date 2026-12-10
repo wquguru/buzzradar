@@ -1,9 +1,12 @@
 import clsx from "clsx";
 import { compact } from "@/lib/format";
 import { geometryId, sparkPath } from "@/lib/geometry";
-import { kindLabel, momentumGlyph, momentumLabel, momentumTone, platformDot, platformLabel, platformParts } from "@/lib/labels";
+import { kindLabel, momentumGlyph, momentumLabel, momentumTone, platformLabel, platformParts } from "@/lib/labels";
 import { growthText, growthTone } from "@/lib/trend";
 import type { Kind, Momentum, Platform } from "@/lib/types";
+import { PlatformIcon, RadarIcon } from "./Icons";
+
+export { RadarIcon };
 
 export function MomentumBadge({ momentum, className }: { momentum: Momentum; className?: string }) {
   return (
@@ -20,29 +23,11 @@ export function KindTag({ kind }: { kind: Kind }) {
   return <span className="text-[13px] text-muted">{kindLabel[kind]}</span>;
 }
 
-export function RadarIcon({ name, color, size = "md" }: { name: string; color: string; size?: "sm" | "md" | "lg" }) {
-  const letter = [...(name.replace(/^AI\s*/i, "") || name)][0] ?? "·";
-  return (
-    <span
-      aria-hidden
-      className={clsx(
-        "inline-flex shrink-0 items-center justify-center font-semibold",
-        size === "sm" && "size-5 rounded-[5px] text-[11px]",
-        size === "md" && "size-9 rounded-lg text-base",
-        size === "lg" && "size-11 rounded-xl text-xl sm:size-14 sm:text-2xl",
-      )}
-      style={{ background: `color-mix(in oklab, ${color} 14%, white)`, color, boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color} 22%, white)` }}
-    >
-      {letter}
-    </span>
-  );
-}
-
-export function RadarTag({ name, color }: { name: string; color: string }) {
+export function RadarTag({ name, color, icon }: { name: string; color: string; icon?: string }) {
   if (!name) return null;
   return (
     <span className="inline-flex items-center gap-1.5 text-[13px] text-soft">
-      <span aria-hidden className="size-2 rounded-full" style={{ background: color }} />
+      <RadarIcon name={name} color={color} icon={icon} size="xs" />
       {name}
     </span>
   );
@@ -52,9 +37,9 @@ export function PlatformChips({ counts }: { counts: Partial<Record<Platform, num
   return (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
       {platformParts(counts).map(({ platform, count }) => (
-        <span key={platform} className="inline-flex items-center gap-1.5 tabular">
-          <span aria-hidden className={clsx("size-1.5 rounded-full", platformDot[platform])} />
-          {platformLabel[platform]} {count}
+        <span key={platform} className="inline-flex items-center gap-1.5 tabular" title={platformLabel[platform]}>
+          <PlatformIcon platform={platform} className="size-3.5" />
+          {count}
         </span>
       ))}
     </span>

@@ -14,6 +14,7 @@ export interface Radar {
   name: string;
   focus: string;
   color: string;
+  icon: string;
   queries: Query[];
   exclude: string[];
   enabled: boolean;
@@ -94,6 +95,7 @@ export interface Topic {
   top: Post[];
   radarName: string;
   radarColor: string;
+  radarIcon: string;
 }
 
 export interface Board {
