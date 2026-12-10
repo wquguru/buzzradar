@@ -41,7 +41,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">爆点记录</h1>
+        <h1 className="display text-4xl font-semibold sm:text-5xl">爆点记录</h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">过去 14 天每一次冒出来的话题：什么时候出现、热到多高、热了多久。</p>
       </header>
 
@@ -75,7 +75,14 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
               return (
                 <a key={d.date} href={d.count ? `#d-${d.date}` : undefined} className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5" aria-label={`${d.date}：${d.count} 个话题`}>
                   <span className="text-[11px] font-medium text-soft tabular">{d.count || ""}</span>
-                  <span className={clsx("w-full rounded transition-colors", d.count ? (today ? "bg-accent" : "bg-accent/35 group-hover:bg-accent/60") : "bg-line")} style={{ height: d.count ? `${12 + (d.count / maxCount) * 80}%` : "3px" }} />
+                  <span
+                    className={clsx("w-full rounded-md transition-opacity", d.count ? "group-hover:opacity-100" : "bg-line")}
+                    style={
+                      d.count
+                        ? { height: `${12 + (d.count / maxCount) * 80}%`, opacity: today ? 1 : 0.35 + 0.5 * (d.count / maxCount), background: "linear-gradient(180deg, var(--color-brand-3), var(--color-brand-2) 55%, var(--color-brand-1))" }
+                        : { height: "3px" }
+                    }
+                  />
                   <span className={clsx("text-[11px] tabular", today ? "font-medium text-accent" : "text-faint")}>
                     <span className="sm:hidden">{Number(d.date.slice(8))}</span>
                     <span className="hidden sm:inline">{dayLabel(d.date)}</span>

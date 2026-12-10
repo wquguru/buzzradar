@@ -14,7 +14,7 @@ afterEach(cleanup);
 const topic: Topic = {
   id: "t1", radarId: "r1", title: "Lumen-4 开源权重发布", summary: "大家在比本地跑分。", angle: "实测量化版速度", kind: "launch",
   heat: 40, peakHeat: 40, peakAt: 0, posts: 12, authors: 9, platforms: { x: 8, reddit: 4 }, firstSeen: 0, lastSeen: 0, updatedAt: 0,
-  score: 100, momentum: "rising", spark: [10, 15, 20], radarName: "模型与产品", radarColor: "#3b5bdb",
+  score: 100, momentum: "rising", spark: [10, 15, 20], radarName: "模型与产品", radarColor: "#2f7bff",
   top: [{ id: "x:1", platform: "x", url: "https://x.com/a/status/1", author: "alice", authorName: "", followers: 0, community: "", text: "weights are out", postedAt: 0, likes: 12000, comments: 0, shares: 0, views: 0, score: 3 }],
 };
 
@@ -32,7 +32,7 @@ describe("bits", () => {
         <PlatformChips counts={{ x: 3, tiktok: 0, youtube: 1 }} />
         <PostMetrics platform="reddit" likes={1500} shares={0} comments={20} views={0} />
         <Growth value={35} />
-        <RadarIcon name="AI 创作" color="#e8467c" />
+        <RadarIcon name="AI 创作" color="#ff2d87" />
       </div>,
     );
     expect(screen.getByText("新起")).toBeTruthy();
@@ -77,7 +77,7 @@ describe("Featured", () => {
 
 describe("HeatChart", () => {
   it("draws a scaled axis and shows a tooltip on hover", () => {
-    render(<HeatChart snaps={snaps} color="#3b5bdb" peakAt={0} />);
+    render(<HeatChart snaps={snaps} color="#2f7bff" peakAt={0} />);
     const svg = screen.getByRole("img", { name: "话题热度走势" });
     expect(screen.getByText("10")).toBeTruthy();
     svg.getBoundingClientRect = () => ({ left: 0, width: 880, top: 0, height: 280, right: 880, bottom: 280, x: 0, y: 0, toJSON: () => ({}) });
@@ -86,12 +86,12 @@ describe("HeatChart", () => {
   });
 
   it("waits for a second scan before drawing", () => {
-    render(<HeatChart snaps={[{ at: 0, heat: 4, posts: 1 }, { at: 60_000, heat: 4, posts: 1 }]} color="#3b5bdb" peakAt={0} />);
+    render(<HeatChart snaps={[{ at: 0, heat: 4, posts: 1 }, { at: 60_000, heat: 4, posts: 1 }]} color="#2f7bff" peakAt={0} />);
     expect(screen.getByText("下一轮扫描后开始画走势")).toBeTruthy();
   });
 
   it("says when there is no history", () => {
-    render(<HeatChart snaps={[]} color="#3b5bdb" peakAt={0} />);
+    render(<HeatChart snaps={[]} color="#2f7bff" peakAt={0} />);
     expect(screen.getByText("还没有热度记录")).toBeTruthy();
   });
 });

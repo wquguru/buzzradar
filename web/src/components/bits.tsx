@@ -26,12 +26,12 @@ export function RadarIcon({ name, color, size = "md" }: { name: string; color: s
     <span
       aria-hidden
       className={clsx(
-        "inline-flex shrink-0 items-center justify-center font-semibold text-white",
+        "inline-flex shrink-0 items-center justify-center font-semibold",
         size === "sm" && "size-5 rounded-[5px] text-[11px]",
         size === "md" && "size-9 rounded-lg text-base",
         size === "lg" && "size-11 rounded-xl text-xl sm:size-14 sm:text-2xl",
       )}
-      style={{ background: color }}
+      style={{ background: `color-mix(in oklab, ${color} 14%, white)`, color, boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color} 22%, white)` }}
     >
       {letter}
     </span>

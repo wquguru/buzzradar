@@ -1,9 +1,12 @@
 import clsx from "clsx";
 import Link from "next/link";
-import { Growth } from "@/components/bits";
+import { Growth, Sparkline } from "@/components/bits";
+import { PaletteButton } from "@/components/CommandPalette";
+import { CountUp } from "@/components/CountUp";
 import { Featured } from "@/components/Featured";
 import { AutoRefresh, LiveStatus } from "@/components/LiveStatus";
 import { EmptyBoard, Unreachable } from "@/components/States";
+import { StreamHero } from "@/components/StreamHero";
 import { TopicCard } from "@/components/TopicCard";
 import { getBoard, getOverview, getTopic } from "@/lib/api";
 import { compact, usd } from "@/lib/format";
@@ -68,7 +71,12 @@ function Movers({ topics }: { topics: Topic[] }) {
                   {t.radarName} · {t.posts} 帖
                 </span>
               </span>
-              <Growth value={growth(t.spark)} className="shrink-0 text-sm" />
+              {t.spark.length > 1 ? (
+                <span className="hidden shrink-0 sm:block">
+                  <Sparkline values={t.spark} color={t.radarColor} width={52} height={22} label={`${t.title} 走势`} />
+                </span>
+              ) : null}
+              <Growth value={growth(t.spark)} className="w-14 shrink-0 text-right text-sm" />
               <span aria-hidden className="text-faint group-hover:text-ink">›</span>
             </Link>
           </li>
@@ -111,10 +119,44 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
   const detail = lead ? await getTopic(lead.id) : null;
   const rest = board.topics.filter((t) => kind || t.id !== lead?.id);
 
+  const evidence = all.topics.reduce((n, t) => n + t.posts, 0);
+
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <AutoRefresh everyMs={scanning ? 15_000 : 60_000} />
-      <div className="flex flex-col gap-1 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <section className="pb-8 pt-10 sm:pt-16">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+          <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-pulse-dot rounded-full bg-brand-2" />
+              <span className="relative inline-flex size-2 rounded-full bg-brand-2" />
+            </span>
+            {overview.demo ? "演示数据" : "实时"}
+          </span>
+          <span>
+            正在跟踪 <span className="font-semibold text-ink"><CountUp value={all.topics.length} /></span> 个话题，背后是{" "}
+            <span className="font-semibold text-ink"><CountUp value={evidence} /></span> 条高互动帖子
+          </span>
+        </div>
+        <h1 className="display mt-5 max-w-5xl text-[40px] font-semibold leading-[1.05] text-ink sm:text-6xl lg:text-[76px]">
+          此刻正在爆的事。
+          <span className="block text-muted/80">每隔几小时，替你扫一遍社媒。</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-soft">
+          X、TikTok、Reddit、YouTube 上互动最高的帖子，归成话题、算出热度和势头，再给你一个今天就能写的角度。
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#rising" className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5">
+            看正在冒头的事 <span aria-hidden>↓</span>
+          </a>
+          <PaletteButton className="py-3 text-[15px]" />
+        </div>
+        <div className="mt-14 xl:mr-72">
+          <StreamHero topics={all.topics} now={now} />
+        </div>
+      </section>
+
+      <div id="rising" className="flex scroll-mt-24 flex-col gap-1 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <CategoryBar radars={radars} radar={radar} kind={kind} />
         <div className="shrink-0 py-2 sm:py-0">
           <LiveStatus updatedAt={board.updatedAt} nextAt={nextAt === Number.MAX_SAFE_INTEGER ? 0 : nextAt} scanning={scanning} demo={overview.demo} ready={overview.ready} />
@@ -137,7 +179,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
 
           <section aria-labelledby="all-title" className="mt-12">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h2 id="all-title" className="text-[22px] font-semibold tracking-tight">
+              <h2 id="all-title" className="display text-[28px] font-semibold">
                 全部话题 <span className="ml-1 text-base font-normal text-faint tabular">{board.topics.length}</span>
               </h2>
               <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">

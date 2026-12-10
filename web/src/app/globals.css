@@ -7,13 +7,16 @@
   --color-raised: #f2f4f7;
   --color-line: #e7e9ee;
   --color-line-strong: #d3d7de;
-  --color-ink: #0d1117;
+  --color-ink: #0b0b0f;
   --color-soft: #3b4250;
   --color-muted: #697180;
   --color-faint: #9ea5b0;
-  --color-accent: #1652f0;
-  --color-accent-strong: #0b3fc7;
-  --color-accent-soft: #edf2ff;
+  --color-accent: #e5285f;
+  --color-accent-strong: #c41b4d;
+  --color-accent-soft: #fdedf2;
+  --color-brand-1: #ff5a1f;
+  --color-brand-2: #ff2d87;
+  --color-brand-3: #7b4dff;
   --color-up: #0b9a64;
   --color-up-soft: #e7f6ef;
   --color-down: #dc3e42;
@@ -33,6 +36,8 @@
 
   --animate-pulse-dot: pulse-dot 2s ease-out infinite;
   --animate-fade: fade 0.35s ease-out both;
+  --animate-reveal: reveal 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-float: float 9s ease-in-out infinite;
 
   @keyframes pulse-dot {
     0% {
@@ -43,6 +48,23 @@
     100% {
       transform: scale(2.6);
       opacity: 0;
+    }
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
     }
   }
   @keyframes fade {
@@ -83,10 +105,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.brand-text {
+  background: linear-gradient(100deg, var(--color-brand-1), var(--color-brand-2) 55%, var(--color-brand-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display {
+  letter-spacing: -0.045em;
+  font-feature-settings: "ss01", "cv11";
+}
+
 .panel {
   background: var(--color-panel);
   border: 1px solid var(--color-line);
-  border-radius: 14px;
+  border-radius: 18px;
   box-shadow: var(--shadow-card);
 }
 

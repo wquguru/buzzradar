@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { CommandPalette } from "@/components/CommandPalette";
 import { MobileTabs, SiteFooter, SiteHeader } from "@/components/Shell";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="relative z-10">{children}</main>
         <SiteFooter />
         <MobileTabs />
+        <CommandPalette />
       </body>
     </html>
   );

@@ -15,7 +15,7 @@ func youtube(q string) model.Query { return model.Query{Platform: model.YouTube,
 func DefaultRadars(nowMs int64) []model.Radar {
 	return []model.Radar{
 		{
-			ID: "ai-models", Name: "模型与产品", Color: "#3B5BDB", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
+			ID: "ai-models", Name: "模型与产品", Color: "#2F7BFF", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
 			Focus: "大模型与 AI 产品：新模型发布、基准成绩、开源权重、AI 产品功能更新、各家实验室动态。",
 			Queries: []model.Query{
 				x(`(AI OR LLM OR GPT OR Claude OR Gemini OR OpenAI OR Anthropic OR DeepSeek) min_faves:800 lang:en`),
@@ -29,7 +29,7 @@ func DefaultRadars(nowMs int64) []model.Radar {
 			Exclude: []string{},
 		},
 		{
-			ID: "ai-creation", Name: "AI 创作", Color: "#E8467C", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
+			ID: "ai-creation", Name: "AI 创作", Color: "#FF2D87", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
 			Focus: "AI 创作：AI 视频、图像、音乐、动画工具与玩法，以及用 AI 做出来的出圈作品和创作者。",
 			Queries: []model.Query{
 				x(`("AI video" OR "AI film" OR "AI music" OR "AI art" OR "AI animation" OR "image model" OR "video model") min_faves:400`),
@@ -42,7 +42,7 @@ func DefaultRadars(nowMs int64) []model.Radar {
 			Exclude: []string{},
 		},
 		{
-			ID: "ai-coding", Name: "AI 编程与 Agent", Color: "#7048E8", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
+			ID: "ai-coding", Name: "AI 编程与 Agent", Color: "#8B5CFF", Enabled: true, IntervalMin: 180, CreatedAt: nowMs,
 			Focus: "AI 编程与智能体：Claude Code、Codex、Cursor 等编程工具，Agent 框架与 MCP，独立开发者用 AI 做出的产品。",
 			Queries: []model.Query{
 				x(`("Claude Code" OR Codex OR Cursor OR "vibe coding" OR "AI agent" OR MCP) min_faves:500`),

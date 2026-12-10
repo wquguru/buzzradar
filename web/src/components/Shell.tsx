@@ -3,6 +3,8 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { PaletteButton } from "./CommandPalette";
+import { Logo } from "./Logo";
 
 const links = [
   { href: "/", label: "热门", match: (p: string) => p === "/" || p.startsWith("/t/") },
@@ -11,26 +13,16 @@ const links = [
   { href: "/connect", label: "接入", match: (p: string) => p.startsWith("/connect") },
 ];
 
-export function Logo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" className="fill-accent" />
-      <path d="M7 21.5 L12.5 15 L16.5 18.5 L24.5 9.5" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="24.5" cy="9.5" r="2.6" fill="white" />
-    </svg>
-  );
-}
-
 export function SiteHeader() {
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-void/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 rounded-2xl border border-line/80 bg-void/75 px-3 shadow-card backdrop-blur-xl sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <Logo className="size-8" />
-          <span className="text-[17px] font-semibold tracking-tight text-ink">爆点雷达</span>
+          <span className="display text-[17px] font-semibold text-ink">爆点雷达</span>
         </Link>
-        <nav aria-label="主导航" className="hidden h-full items-stretch gap-6 sm:flex">
+        <nav aria-label="主导航" className="hidden items-center gap-1 sm:flex">
           {links.map((l) => {
             const on = l.match(path);
             return (
@@ -38,20 +30,19 @@ export function SiteHeader() {
                 key={l.href}
                 href={l.href}
                 aria-current={on ? "page" : undefined}
-                className={clsx("relative flex items-center text-[15px] font-medium transition-colors", on ? "text-ink" : "text-muted hover:text-ink")}
+                className={clsx("rounded-lg px-3 py-1.5 text-[15px] font-medium transition-colors", on ? "bg-raised text-ink" : "text-muted hover:text-ink")}
               >
                 {l.label}
-                {on ? <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-ink" /> : null}
               </Link>
             );
           })}
         </nav>
-        <a
-          href="https://github.com/wquguru/buzzradar"
-          className="ml-auto hidden rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-soft transition-colors hover:border-line-strong hover:text-ink sm:inline-flex"
-        >
-          GitHub
-        </a>
+        <div className="ml-auto flex items-center gap-2">
+          <PaletteButton className="hidden md:inline-flex" />
+          <a href="https://github.com/wquguru/buzzradar" className="hidden rounded-xl bg-ink px-3.5 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-85 sm:inline-flex">
+            GitHub
+          </a>
+        </div>
       </div>
     </header>
   );

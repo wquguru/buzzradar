@@ -72,7 +72,7 @@ function Unlock({ enabled }: { enabled: boolean }) {
         placeholder="BUZZRADAR_ADMIN_TOKEN"
         className="min-w-0 flex-1 rounded-lg border border-line bg-void px-3 py-2 font-mono text-sm text-ink outline-none focus:border-accent/60"
       />
-      <button type="submit" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-void hover:brightness-110">
+      <button type="submit" className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:brightness-110">
         解锁编辑
       </button>
       {error ? <span className="text-sm text-down">{error}</span> : null}
@@ -195,7 +195,7 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
             <button type="button" onClick={onClose} className="rounded-lg border border-line px-4 py-2 text-sm text-soft hover:text-ink">
               取消
             </button>
-            <button type="submit" disabled={busy} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-void hover:brightness-110 disabled:opacity-50">
+            <button type="submit" disabled={busy} className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:brightness-110 disabled:opacity-50">
               {busy ? "保存中…" : "保存"}
             </button>
           </div>
@@ -299,7 +299,7 @@ export function RadarManager({ overview }: { overview: Overview }) {
           </div>
         )}
         {token ? (
-          <button type="button" onClick={() => setEditing(emptyDraft())} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-void hover:brightness-110">
+          <button type="button" onClick={() => setEditing(emptyDraft())} className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:brightness-110">
             + 新建关注面
           </button>
         ) : null}

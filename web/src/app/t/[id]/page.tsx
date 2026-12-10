@@ -73,7 +73,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
                 <span>{ago(t.firstSeen, now)}出现</span>
                 <MomentumBadge momentum={t.momentum} className="ml-1" />
               </div>
-              <h1 className="mt-1 text-[26px] font-semibold leading-tight tracking-tight sm:text-3xl">{t.title}</h1>
+              <h1 className="display mt-1 text-[28px] font-semibold leading-tight sm:text-4xl">{t.title}</h1>
             </div>
           </header>
           <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-soft">{t.summary}</p>

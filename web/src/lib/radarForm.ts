@@ -11,7 +11,7 @@ export interface RadarDraft {
   exclude: string;
 }
 
-export const swatches = ["#3b5bdb", "#e8467c", "#7048e8", "#f08c00", "#0c8599", "#2b8a3e"];
+export const swatches = ["#2f7bff", "#ff2d87", "#8b5cff", "#ff5a1f", "#00b8c8", "#14a37f"];
 
 export const intervals = [60, 120, 180, 360, 720, 1440];
 

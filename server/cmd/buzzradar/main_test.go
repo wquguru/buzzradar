@@ -57,6 +57,17 @@ func TestScanNeedsKeysAndArgs(t *testing.T) {
 	}
 }
 
+func TestServeStopsCleanlyWhenCancelledDuringSeed(t *testing.T) {
+	c := cfg(t)
+	c.Addr = "127.0.0.1:0"
+	c.Demo = true
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if err := run(ctx, nil, c, &bytes.Buffer{}); err != nil {
+		t.Fatalf("serve: %v", err)
+	}
+}
+
 func TestServeStopsWithContext(t *testing.T) {
 	c := cfg(t)
 	c.Addr = "127.0.0.1:0"

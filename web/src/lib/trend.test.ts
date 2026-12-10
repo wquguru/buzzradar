@@ -9,7 +9,7 @@ function post(id: string, author: string, platform: Post["platform"] = "x", comm
 function topic(id: string, momentum: Topic["momentum"], spark: number[], score = 50, top: Post[] = []): Topic {
   return {
     id, radarId: "r", title: id, summary: "", angle: "", kind: "launch", heat: 1, peakHeat: 1, peakAt: 0, posts: 1, authors: 1, platforms: {},
-    firstSeen: 0, lastSeen: 0, updatedAt: 0, score, momentum, spark, top, radarName: "R", radarColor: "#3b5bdb",
+    firstSeen: 0, lastSeen: 0, updatedAt: 0, score, momentum, spark, top, radarName: "R", radarColor: "#2f7bff",
   };
 }
 

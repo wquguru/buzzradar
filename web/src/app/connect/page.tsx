@@ -34,7 +34,7 @@ export default async function ConnectPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">四种用法</h1>
+      <h1 className="display text-4xl font-semibold sm:text-5xl">四种用法</h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">同一份雷达数据，网页给人看，Skill 给 Agent 用，API 接你自己的工作流，命令行适合定时任务。</p>
 
       <div className="mt-8 grid gap-4">

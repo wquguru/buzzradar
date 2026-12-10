@@ -70,8 +70,13 @@ export function HeatChart({ snaps, color, peakAt, height = 280 }: { snaps: Snap[
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none" onPointerMove={move} onPointerLeave={() => setHover(null)} role="img" aria-label="话题热度走势">
         <defs>
           <linearGradient id={`fill-${id}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.14" />
-            <stop offset="100%" stopColor={color} stopOpacity="0" />
+            <stop offset="0%" stopColor="#ff2d87" stopOpacity="0.13" />
+            <stop offset="100%" stopColor="#ff2d87" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={`line-${id}`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#ff5a1f" />
+            <stop offset="55%" stopColor="#ff2d87" />
+            <stop offset="100%" stopColor="#7b4dff" />
           </linearGradient>
         </defs>
         {levels.map((f) => {
@@ -86,9 +91,9 @@ export function HeatChart({ snaps, color, peakAt, height = 280 }: { snaps: Snap[
           );
         })}
         <path d={area} fill={`url(#fill-${id})`} />
-        <path d={line} fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={last.x} cy={last.y} r="9" fill={color} opacity="0.18" />
-        <circle cx={last.x} cy={last.y} r="4" fill={color} />
+        <path d={line} fill="none" stroke={`url(#line-${id})`} strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={last.x} cy={last.y} r="10" fill="#7b4dff" opacity="0.16" className="animate-pulse" />
+        <circle cx={last.x} cy={last.y} r="4.5" fill="#7b4dff" stroke="white" strokeWidth="2" />
         {ticks.map((p, i) => (
           <text key={i} x={p.x} y={H - 8} textAnchor={i === 0 ? "start" : i === ticks.length - 1 ? "end" : "middle"} className="fill-muted text-[12px]">
             {dayTick(p.at)}
@@ -97,7 +102,7 @@ export function HeatChart({ snaps, color, peakAt, height = 280 }: { snaps: Snap[
         {shown ? (
           <g>
             <line x1={shown.x} x2={shown.x} y1={PAD.t} y2={base} className="stroke-line-strong" />
-            <circle cx={shown.x} cy={shown.y} r="5" className="fill-void" stroke={color} strokeWidth="2.25" />
+            <circle cx={shown.x} cy={shown.y} r="5" className="fill-void" stroke="#ff2d87" strokeWidth="2.25" />
           </g>
         ) : null}
       </svg>

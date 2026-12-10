@@ -17,7 +17,7 @@
 <p align="center">⭐ 如果它帮你早一步发现了选题，点个 star，让更多做内容的人找到它。</p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" width="800" alt="首页是最热话题的热度曲线和正在冒头的榜单，下面是按热度排好的话题卡片；点进一个话题看曲线、证据帖并复制选题简报，再翻到 14 天爆点记录">
+  <img src="docs/media/demo.gif" width="800" alt="首页是一条热度河流图，每条彩带是一个话题；鼠标移上去看话题，⌘K 搜到 Mosaic 进入话题页看曲线、复制选题简报，再翻到 14 天爆点记录">
 </p>
 
 <p align="center"><sub>三个关注面、45 个话题、一轮扫描 $0.005。每个话题都有热度、48 小时增长、可写角度和能点开的原帖。</sub></p>
@@ -56,7 +56,7 @@ cd web && pnpm install && pnpm dev                         # :3000
 
 你会得到：
 
-- 一个热门首页：最热话题的热度曲线和证据，「正在冒头」榜单，以及按热度排好的话题卡片（热度、48 小时增长、走势）。势头（新起 / 升温 / 平稳 / 降温）按热度快照算，不靠模型拍脑袋。
+- 一个热门首页：顶部是热度河流图，每条彩带是一个话题，越宽越热，点一下直接进话题；下面是最热话题的曲线和证据、「正在冒头」榜单和按热度排好的话题卡片（热度、48 小时增长、走势）。⌘K 随时搜话题。势头（新起 / 升温 / 平稳 / 降温）按热度快照算，不靠模型拍脑袋。
 - 每个话题一页：一句话是什么、可写角度、热度曲线、按互动排序的证据帖，一键复制选题简报。
 - 爆点记录：过去 14 天每次冒头的话题，什么时候出现、热到多高、热了多久。
 - 一个 Agent Skill 和一份 Markdown 摘要接口，让 Claude Code / Codex 直接替你读雷达。
@@ -75,15 +75,19 @@ cd web && pnpm install && pnpm dev                         # :3000
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/home.png"><br><b>热门</b> · 最热话题的曲线与证据，右侧「正在冒头」</td>
+<td width="50%" valign="top"><img src="docs/media/home.png"><br><b>热门</b> · 热度河流图，每条彩带是一个话题</td>
+<td width="50%" valign="top"><img src="docs/media/board.png"><br><b>最热话题</b> · 曲线、证据帖，右侧「正在冒头」</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/media/topic.png"><br><b>话题页</b> · 热度曲线、证据帖、可写角度和一键简报</td>
+<td width="50%" valign="top"><img src="docs/media/palette.png"><br><b>⌘K</b> · 任何页面都能搜话题、跳页面</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/media/timeline.png"><br><b>爆点记录</b> · 每天冒出几个话题，热到多高、热了多久</td>
 <td width="50%" valign="top"><img src="docs/media/radars.png"><br><b>关注面</b> · 搜索、节奏、每轮与每月预估花费</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/real-home.png"><br><b>真实数据</b> · 第一轮扫描后的首页，45 个话题</td>
+<td width="50%" valign="top"><img src="docs/media/real-home.png"><br><b>真实数据</b> · 第一轮扫描后的首页，58 个话题；河流图的时间窗随数据自动伸缩</td>
 <td width="50%" valign="top"><img src="docs/media/mobile-home.png" width="260"> <img src="docs/media/mobile-topic.png" width="260"><br><b>手机</b> · 底部导航，图表自适应宽度</td>
 </tr>
 </table>

@@ -17,7 +17,7 @@
 <p align="center">⭐ If it caught a story for you before everyone else did, a star helps other creators find it.</p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" width="800" alt="The home page leads with the hottest topic's heat curve and a list of rising topics, then a grid of topic cards. Opening one shows its curve and evidence posts, then the 14-day burst log.">
+  <img src="docs/media/demo.gif" width="800" alt="The home page opens on a heat streamgraph where each ribbon is a topic. Hovering highlights one, ⌘K jumps to Mosaic, the topic page shows its curve and copies a brief, then the 14-day burst log">
 </p>
 
 <p align="center"><sub>Three focus areas, 45 topics, $0.005 per scan round. Every topic comes with heat, 48-hour growth, a writing angle and links to the original posts.</sub></p>
@@ -43,7 +43,7 @@ The first scan starts within a minute; the three default focus areas take about 
 
 ## What you get
 
-- **Trending** — the hottest topic's heat curve and evidence, a rising-now list, and a grid of topic cards with heat, 48-hour growth and trend line. Momentum (new / rising / steady / cooling) comes from heat snapshots, not from the model.
+- **Trending** — a heat streamgraph up top where each ribbon is a topic (wider is hotter, click to open), then the hottest topic's curve and evidence, a rising-now list, and a grid of topic cards with heat, 48-hour growth and trend line. ⌘K searches topics from any page. Momentum (new / rising / steady / cooling) comes from heat snapshots, not from the model.
 - **Topic page** — what happened, a writing angle, the heat curve, and evidence posts ranked by engagement. One click copies a brief.
 - **Burst log** — every topic that broke out in the last 14 days: when, how hot, for how long.
 - **Agent Skill + Markdown digest** — let Claude Code or Codex read the radar for you.

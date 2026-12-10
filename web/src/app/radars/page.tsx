@@ -20,7 +20,7 @@ export default async function RadarsPage() {
     <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">关注面</h1>
+          <h1 className="display text-4xl font-semibold sm:text-5xl">关注面</h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">每个关注面是一组搜索加一句「我关心什么」。雷达按各自的节奏去扫，模型只留跟它相关的事。</p>
         </div>
         <div className="panel w-full p-4 lg:w-80">

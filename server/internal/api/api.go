@@ -451,7 +451,7 @@ func validateRadar(rd *model.Radar) string {
 		return "focus is required (≤ 400 characters)"
 	}
 	if rd.Color == "" {
-		rd.Color = "#3B5BDB"
+		rd.Color = "#2F7BFF"
 	}
 	if !colorRe.MatchString(rd.Color) {
 		return "color must look like #12abef"

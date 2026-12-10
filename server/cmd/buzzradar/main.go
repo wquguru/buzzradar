@@ -119,16 +119,11 @@ func newServer(cfg config.Config, st *store.Store, sc *scan.Scanner, log *slog.L
 }
 
 func serve(ctx context.Context, cfg config.Config, st *store.Store, sc *scan.Scanner, log *slog.Logger) error {
-	nowMs := time.Now().UnixMilli()
-	switch {
-	case cfg.Demo:
-		if err := demo.Seed(ctx, st, nowMs); err != nil {
-			return err
+	if err := seed(ctx, cfg, st); err != nil {
+		if ctx.Err() != nil {
+			return nil
 		}
-	case cfg.SeedRadars:
-		if err := demo.SeedRadars(ctx, st, nowMs); err != nil {
-			return err
-		}
+		return err
 	}
 	if sc.Ready() && !cfg.Demo {
 		go sc.Loop(ctx, time.Minute)
@@ -145,6 +140,17 @@ func serve(ctx context.Context, cfg config.Config, st *store.Store, sc *scan.Sca
 	shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	return srv.Shutdown(shutdown)
+}
+
+func seed(ctx context.Context, cfg config.Config, st *store.Store) error {
+	nowMs := time.Now().UnixMilli()
+	switch {
+	case cfg.Demo:
+		return demo.Seed(ctx, st, nowMs)
+	case cfg.SeedRadars:
+		return demo.SeedRadars(ctx, st, nowMs)
+	}
+	return nil
 }
 
 func digest(ctx context.Context, st *store.Store, out io.Writer) error {
