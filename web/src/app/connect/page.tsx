@@ -6,9 +6,9 @@ export const metadata: Metadata = { title: "接入" };
 
 function Code({ code }: { code: string }) {
   return (
-    <div className="group relative mt-3 overflow-hidden rounded-xl border border-line bg-void">
-      <pre className="overflow-x-auto p-4 pr-20 font-mono text-[12.5px] leading-relaxed text-soft">{code}</pre>
-      <CopyButton text={code} className="absolute right-2 top-2 bg-void" />
+    <div className="group relative mt-3 overflow-hidden rounded-xl bg-ink">
+      <pre className="overflow-x-auto p-4 pr-20 font-mono text-[12.5px] leading-relaxed text-white/85">{code}</pre>
+      <CopyButton text={code} className="absolute right-2 top-2 bg-panel" />
     </div>
   );
 }
@@ -17,7 +17,7 @@ function Way({ n, title, who, children }: { n: string; title: string; who: strin
   return (
     <section className="panel relative overflow-hidden p-5 sm:p-6">
       <div className="flex items-baseline gap-3">
-        <span className="font-mono text-sm text-mint">{n}</span>
+        <span className="font-mono text-sm text-accent">{n}</span>
         <h2 className="text-lg font-semibold">{title}</h2>
       </div>
       <p className="mt-1 text-sm text-muted">{who}</p>
@@ -33,10 +33,9 @@ export default async function ConnectPage() {
   const base = `${proto}://${host}`;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
-      <div className="font-mono text-[11px] tracking-[0.25em] text-mint">CONNECT</div>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">四种用法</h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-soft">同一份雷达数据，网页给人看，Skill 给 Agent 用，API 接你自己的工作流，命令行适合定时任务。</p>
+    <div className="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">四种用法</h1>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">同一份雷达数据，网页给人看，Skill 给 Agent 用，API 接你自己的工作流，命令行适合定时任务。</p>
 
       <div className="mt-8 grid gap-4">
         <Way n="01" title="网页" who="给自己和团队：每天打开看一眼">

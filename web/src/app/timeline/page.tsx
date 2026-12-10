@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import clsx from "clsx";
 import Link from "next/link";
-import { HeatBar, KindTag, PlatformChips, RadarTag } from "@/components/bits";
+import { PlatformChips } from "@/components/bits";
 import { Unreachable } from "@/components/States";
 import { getOverview, getTimeline } from "@/lib/api";
-import { clock, dayLabel, weekday } from "@/lib/format";
+import { ago, clock, dayLabel, weekday } from "@/lib/format";
 import type { Topic } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ const ACTIVE_MS = 36 * 3600 * 1000;
 
 function lasted(t: Topic): string {
   const h = Math.max(1, Math.round((t.lastSeen - t.firstSeen) / 3_600_000));
-  return h < 48 ? `热了 ${h} 小时` : `热了 ${Math.round(h / 24)} 天`;
+  return h < 48 ? `${h} 小时` : `${Math.round(h / 24)} 天`;
 }
 
 function dateOf(ms: number): string {
@@ -29,7 +29,6 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
   if (!tl || !overview) return <Unreachable />;
   const now = overview.now;
   const maxCount = Math.max(1, ...tl.days.map((d) => d.count));
-  const maxPeak = Math.max(1, ...tl.days.map((d) => d.peak));
   const groups = new Map<string, Topic[]>();
   for (const b of tl.bursts) {
     const key = dateOf(b.firstSeen);
@@ -37,98 +36,118 @@ export default async function TimelinePage({ searchParams }: { searchParams: Pro
   }
   const total = tl.bursts.length;
   const still = tl.bursts.filter((b) => now - b.lastSeen < ACTIVE_MS).length;
+  const longest = [...tl.bursts].sort((a, b) => b.lastSeen - b.firstSeen - (a.lastSeen - a.firstSeen))[0];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
-      <header className="animate-rise">
-        <div className="font-mono text-[11px] tracking-[0.25em] text-mint">BURST LOG</div>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">爆点记录</h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-soft">
-          过去 14 天里每一次冒出来的话题：什么时候出现、热到多高、热了多久。用它复盘哪些事值得追，下次更早下手。
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Link href="/timeline" className={clsx("rounded-full border px-3 py-1 text-xs", !radar ? "border-mint/50 bg-mint/10 text-mint" : "border-line text-muted hover:text-soft")}>
-            全部
-          </Link>
-          {overview.radars.map((r) => (
-            <Link key={r.id} href={`/timeline?radar=${r.id}`} className={clsx("rounded-full border px-3 py-1 text-xs", radar === r.id ? "border-mint/50 bg-mint/10 text-mint" : "border-line text-muted hover:text-soft")}>
+    <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">爆点记录</h1>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">过去 14 天每一次冒出来的话题：什么时候出现、热到多高、热了多久。</p>
+      </header>
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          {[{ id: undefined as string | undefined, name: "全部关注面", color: "" }, ...overview.radars].map((r) => (
+            <Link
+              key={r.id ?? "all"}
+              href={r.id ? `/timeline?radar=${r.id}` : "/timeline"}
+              className={clsx(
+                "inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                radar === r.id ? "border-ink bg-ink text-white" : "border-line text-soft hover:border-line-strong",
+              )}
+            >
+              {r.color ? <span aria-hidden className="size-2 rounded-full" style={{ background: r.color }} /> : null}
               {r.name}
             </Link>
           ))}
         </div>
-      </header>
+      </div>
 
-      <section className="panel mt-8 p-5 sm:p-6" aria-label="每日爆点数">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold">14 天热度带</h2>
-          <span className="font-mono text-xs text-muted">
-            {total} 次爆点 · {still} 个还在热
-          </span>
+      <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]" aria-label="每日爆点数">
+        <div className="panel p-5">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-[15px] font-semibold">每天冒出的话题</h2>
+            <span className="text-xs text-muted">最近 14 天</span>
+          </div>
+          <div className="mt-5 flex h-36 items-end gap-1.5 sm:gap-2">
+            {tl.days.map((d, i) => {
+              const today = i === tl.days.length - 1;
+              return (
+                <a key={d.date} href={d.count ? `#d-${d.date}` : undefined} className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5" aria-label={`${d.date}：${d.count} 个话题`}>
+                  <span className="text-[11px] font-medium text-soft tabular">{d.count || ""}</span>
+                  <span className={clsx("w-full rounded transition-colors", d.count ? (today ? "bg-accent" : "bg-accent/35 group-hover:bg-accent/60") : "bg-line")} style={{ height: d.count ? `${12 + (d.count / maxCount) * 80}%` : "3px" }} />
+                  <span className={clsx("text-[11px] tabular", today ? "font-medium text-accent" : "text-faint")}>
+                    <span className="sm:hidden">{Number(d.date.slice(8))}</span>
+                    <span className="hidden sm:inline">{dayLabel(d.date)}</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </div>
-        <div className="mt-6 flex h-40 items-end gap-1.5 sm:gap-2.5">
-          {tl.days.map((d, i) => {
-            const h = d.count === 0 ? 4 : 14 + 86 * (0.55 * (d.count / maxCount) + 0.45 * (d.peak / maxPeak));
-            const today = i === tl.days.length - 1;
-            return (
-              <a key={d.date} href={d.count ? `#d-${d.date}` : undefined} className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2" aria-label={`${d.date}：${d.count} 次爆点`}>
-                <span className="font-mono text-[10px] text-muted opacity-0 transition-opacity group-hover:opacity-100">{d.count}</span>
-                <span
-                  className={clsx("w-full rounded-t-md transition-all group-hover:brightness-125", d.count ? "bg-gradient-to-t from-mint/20 to-mint" : "bg-line")}
-                  style={{ height: `${h}%`, opacity: d.count ? 0.45 + 0.55 * (d.peak / maxPeak) : 1, boxShadow: d.count ? "0 0 18px color-mix(in oklab, var(--color-mint) 30%, transparent)" : undefined }}
-                />
-                <span className={clsx("font-mono text-[10px]", today ? "text-mint" : "text-faint")}>
-                  <span className="sm:hidden">{Number(d.date.slice(8))}</span>
-                  <span className="hidden sm:inline">{dayLabel(d.date)}</span>
-                </span>
-                <span className="hidden font-mono text-[9px] text-faint sm:block">{weekday(d.date)}</span>
-              </a>
-            );
-          })}
+        <div className="panel grid grid-cols-3 gap-px overflow-hidden bg-line lg:grid-cols-1">
+          <div className="bg-panel p-4">
+            <div className="text-2xl font-semibold tabular">{total}</div>
+            <div className="text-xs text-muted">个话题冒头</div>
+          </div>
+          <div className="bg-panel p-4">
+            <div className="text-2xl font-semibold text-up tabular">{still}</div>
+            <div className="text-xs text-muted">个还在热</div>
+          </div>
+          <div className="min-w-0 bg-panel p-4">
+            <div className="text-2xl font-semibold tabular">{longest ? lasted(longest) : "—"}</div>
+            <div className="truncate text-xs text-muted">最长：{longest?.title ?? "暂无"}</div>
+          </div>
         </div>
       </section>
 
-      <div className="mt-10 space-y-10">
+      <section className="panel mt-6 overflow-hidden">
+        <div className="hidden grid-cols-[minmax(0,1fr)_120px_150px_90px_220px] gap-4 border-b border-line bg-subtle px-5 py-3 text-[13px] font-medium text-muted md:grid">
+          <span>话题</span>
+          <span>峰值热度</span>
+          <span>出现</span>
+          <span>持续</span>
+          <span>平台</span>
+        </div>
         {[...groups.entries()].map(([date, items]) => (
-          <section key={date} id={`d-${date}`} className="scroll-mt-20">
-            <h2 className="flex items-baseline gap-3">
-              <span className="font-mono text-2xl font-semibold text-ink">{dayLabel(date)}</span>
-              <span className="text-sm text-muted">周{weekday(date)} · {items.length} 次</span>
-            </h2>
-            <ol className="relative mt-4 space-y-3 border-l border-line pl-6">
+          <div key={date} id={`d-${date}`} className="scroll-mt-20">
+            <div className="border-b border-line bg-subtle/60 px-5 py-2 text-[13px] font-semibold text-soft">
+              {dayLabel(date)} 周{weekday(date)} <span className="ml-1 font-normal text-muted">· {items.length} 个话题</span>
+            </div>
+            <ol>
               {items.map((b) => {
                 const live = now - b.lastSeen < ACTIVE_MS;
                 return (
-                  <li key={b.id} className="relative">
-                    <span aria-hidden className="absolute -left-[29px] top-5 size-2.5 rounded-full ring-4 ring-void" style={{ background: b.radarColor, boxShadow: live ? `0 0 12px ${b.radarColor}` : undefined }} />
-                    <Link href={`/t/${b.id}`} className="group block rounded-xl border border-line bg-panel/60 p-4 transition-colors hover:border-line-strong hover:bg-raised/70">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
-                        <span className="font-mono text-soft">{clock(b.firstSeen)}</span>
-                        <RadarTag name={b.radarName} color={b.radarColor} />
-                        <KindTag kind={b.kind} />
-                        <span className={clsx("rounded-full px-2 py-0.5 font-medium", live ? "bg-mint/10 text-mint" : "bg-raised text-muted")}>{live ? "还在热" : "已冷却"}</span>
-                        <span className="text-faint">{lasted(b)}</span>
-                      </div>
-                      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                        <h3 className="text-base font-semibold leading-snug text-ink group-hover:text-mint">{b.title}</h3>
-                        <div className="flex shrink-0 items-center gap-3 sm:w-56">
-                          <span className="whitespace-nowrap font-mono text-[10px] text-muted">峰值</span>
-                          <HeatBar score={b.score} color={b.radarColor} />
-                          <span className="w-7 text-right font-mono text-sm text-ink tabular">{b.score}</span>
+                  <li key={b.id} className="border-b border-line last:border-b-0">
+                    <Link href={`/t/${b.id}`} className="grid gap-x-4 gap-y-2 px-5 py-4 transition-colors hover:bg-raised md:grid-cols-[minmax(0,1fr)_120px_150px_90px_220px] md:items-center">
+                      <div className="min-w-0">
+                        <div className="text-[16px] font-medium leading-snug text-ink">{b.title}</div>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
+                          <span aria-hidden className="size-1.5 rounded-full" style={{ background: b.radarColor }} />
+                          {b.radarName}
                         </div>
                       </div>
-                      <p className="mt-1.5 line-clamp-2 text-sm text-soft">{b.summary}</p>
-                      <div className="mt-2.5">
-                        <PlatformChips counts={b.platforms} />
+                      <div className="flex items-baseline gap-2 md:block">
+                        <span className="text-lg font-semibold text-ink tabular">{b.score}</span>
+                        <span className="text-xs text-muted md:block">{b.posts} 帖</span>
                       </div>
+                      <div className="flex items-center gap-2 md:block">
+                        <div className="text-[15px] text-ink tabular">{clock(b.firstSeen)}</div>
+                        <span className={clsx("inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium", live ? "bg-up-soft text-up" : "bg-raised text-muted")}>
+                          {live ? "↗ 还在热" : `已冷却 · ${ago(b.lastSeen, now)}`}
+                        </span>
+                      </div>
+                      <div className="text-[15px] text-soft tabular">{lasted(b)}</div>
+                      <PlatformChips counts={b.platforms} />
                     </Link>
                   </li>
                 );
               })}
             </ol>
-          </section>
+          </div>
         ))}
-        {total === 0 ? <p className="panel p-8 text-center text-sm text-muted">14 天内还没有记录。扫描跑起来后，每一次爆点都会记在这里。</p> : null}
-      </div>
+        {total === 0 ? <p className="p-10 text-center text-sm text-muted">14 天内还没有记录。扫描跑起来后，每一次冒头都会记在这里。</p> : null}
+      </section>
     </div>
   );
 }

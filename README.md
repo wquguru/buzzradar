@@ -17,10 +17,10 @@
 <p align="center">⭐ 如果它帮你早一步发现了选题，点个 star，让更多做内容的人找到它。</p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" width="800" alt="雷达扫过三个关注面，亮起的光点是正在爆的话题；点进一个话题看热度曲线和证据帖，再翻到 14 天爆点记录">
+  <img src="docs/media/demo.gif" width="800" alt="首页是最热话题的热度曲线和正在冒头的榜单，下面是按热度排好的话题卡片；点进一个话题看曲线、证据帖并复制选题简报，再翻到 14 天爆点记录">
 </p>
 
-<p align="center"><sub>三个关注面、45 个话题、一轮扫描 $0.005：越靠近圆心越热，扫描线掠过时闪烁的是新起或升温的事。</sub></p>
+<p align="center"><sub>三个关注面、45 个话题、一轮扫描 $0.005。每个话题都有热度、48 小时增长、可写角度和能点开的原帖。</sub></p>
 
 ## 快速开始
 
@@ -56,7 +56,7 @@ cd web && pnpm install && pnpm dev                         # :3000
 
 你会得到：
 
-- 一个雷达首页：每个关注面一个扇区，热度决定离圆心多近，势头（新起 / 升温 / 平稳 / 降温）按热度快照算，不靠模型拍脑袋。
+- 一个热门首页：最热话题的热度曲线和证据，「正在冒头」榜单，以及按热度排好的话题卡片（热度、48 小时增长、走势）。势头（新起 / 升温 / 平稳 / 降温）按热度快照算，不靠模型拍脑袋。
 - 每个话题一页：一句话是什么、可写角度、热度曲线、按互动排序的证据帖，一键复制选题简报。
 - 爆点记录：过去 14 天每次冒头的话题，什么时候出现、热到多高、热了多久。
 - 一个 Agent Skill 和一份 Markdown 摘要接口，让 Claude Code / Codex 直接替你读雷达。
@@ -66,7 +66,7 @@ cd web && pnpm install && pnpm dev                         # :3000
 | 场景 | 例子 | 得到什么 |
 |---|---|---|
 | 每天找选题 | 早上打开雷达，看「正在冒头」 | 3–5 个还在升温的话题，每个带可写角度和原帖链接 |
-| 追一个领域 | 新建关注面「AI 视频」：`(Sora OR Veo OR Kling) min_faves:300` + `r/aivideo` | 只盯这个领域的扇区，按自己的节奏扫 |
+| 追一个领域 | 新建关注面「AI 视频」：`(Sora OR Veo OR Kling) min_faves:300` + `r/aivideo` | 首页多一个分类标签，按自己的节奏扫 |
 | 判断还能不能追 | 打开话题页看热度曲线 | 峰值在哪、是不是已经降温，别在退潮时才发 |
 | 复盘 | 翻爆点记录 | 哪些事热了两天以上，哪个平台先起来 |
 | 交给 Agent | 对 Claude Code 说「今天什么在爆，给我三个角度」 | Skill 读 `/api/digest.md`，按证据回答 |
@@ -75,16 +75,16 @@ cd web && pnpm install && pnpm dev                         # :3000
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/real-home.png"><br><b>雷达</b> · 真实数据，三个关注面 45 个话题</td>
-<td width="50%" valign="top"><img src="docs/media/demo-topic.png"><br><b>话题页</b> · 可写角度、热度曲线、证据帖</td>
+<td width="50%" valign="top"><img src="docs/media/home.png"><br><b>热门</b> · 最热话题的曲线与证据，右侧「正在冒头」</td>
+<td width="50%" valign="top"><img src="docs/media/topic.png"><br><b>话题页</b> · 热度曲线、证据帖、可写角度和一键简报</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/demo-timeline.png"><br><b>爆点记录</b> · 14 天热度带和每日时间线</td>
-<td width="50%" valign="top"><img src="docs/media/real-radars.png"><br><b>关注面</b> · 搜索、节奏、每轮与每月预估花费</td>
+<td width="50%" valign="top"><img src="docs/media/timeline.png"><br><b>爆点记录</b> · 每天冒出几个话题，热到多高、热了多久</td>
+<td width="50%" valign="top"><img src="docs/media/radars.png"><br><b>关注面</b> · 搜索、节奏、每轮与每月预估花费</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/mobile-home.png" width="260"><br><b>手机</b> · 底部导航，雷达自适应</td>
-<td width="50%" valign="top"><img src="docs/media/real-connect.png"><br><b>接入</b> · 网页、Skill、HTTP API、CLI 四种用法</td>
+<td width="50%" valign="top"><img src="docs/media/real-home.png"><br><b>真实数据</b> · 第一轮扫描后的首页，45 个话题</td>
+<td width="50%" valign="top"><img src="docs/media/mobile-home.png" width="260"> <img src="docs/media/mobile-topic.png" width="260"><br><b>手机</b> · 底部导航，图表自适应宽度</td>
 </tr>
 </table>
 

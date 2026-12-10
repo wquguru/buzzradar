@@ -49,7 +49,7 @@ function Unlock({ enabled }: { enabled: boolean }) {
   if (!enabled) {
     return (
       <p className="rounded-xl border border-line bg-panel/60 px-4 py-3 text-sm text-muted">
-        只读模式。设置 <code className="font-mono text-mint">BUZZRADAR_ADMIN_TOKEN</code> 后可以在这里增删关注面、立即扫描。
+        只读模式。设置 <code className="font-mono text-accent">BUZZRADAR_ADMIN_TOKEN</code> 后可以在这里增删关注面、立即扫描。
       </p>
     );
   }
@@ -70,12 +70,12 @@ function Unlock({ enabled }: { enabled: boolean }) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="BUZZRADAR_ADMIN_TOKEN"
-        className="min-w-0 flex-1 rounded-lg border border-line bg-void px-3 py-2 font-mono text-sm text-ink outline-none focus:border-mint/60"
+        className="min-w-0 flex-1 rounded-lg border border-line bg-void px-3 py-2 font-mono text-sm text-ink outline-none focus:border-accent/60"
       />
-      <button type="submit" className="rounded-lg bg-mint px-4 py-2 text-sm font-medium text-void hover:brightness-110">
+      <button type="submit" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-void hover:brightness-110">
         解锁编辑
       </button>
-      {error ? <span className="text-sm text-ember">{error}</span> : null}
+      {error ? <span className="text-sm text-down">{error}</span> : null}
     </form>
   );
 }
@@ -109,8 +109,8 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-void/70 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-      <form onSubmit={save} className="panel max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-b-none p-5 sm:rounded-b-[18px] sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <form onSubmit={save} className="panel max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-b-none p-5 sm:rounded-b-[14px] sm:p-6">
         <div className="flex items-center justify-between">
           <h2 id="editor-title" className="text-lg font-semibold">
             {d.id ? "编辑关注面" : "新建关注面"}
@@ -122,7 +122,7 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
         <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto]">
           <label className="block">
             <span className="text-xs text-muted">名字</span>
-            <input value={d.name} onChange={(e) => set({ name: e.target.value })} maxLength={40} placeholder="例如：独立开发" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-mint/60" />
+            <input value={d.name} onChange={(e) => set({ name: e.target.value })} maxLength={40} placeholder="例如：独立开发" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-accent/60" />
           </label>
           <fieldset>
             <legend className="text-xs text-muted">颜色</legend>
@@ -135,27 +135,27 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
         </div>
         <label className="mt-4 block">
           <span className="text-xs text-muted">关心什么（模型据此判断帖子是否相关、给出可写角度）</span>
-          <textarea value={d.focus} onChange={(e) => set({ focus: e.target.value })} rows={2} maxLength={400} placeholder="例如：独立开发者的新产品发布、收入公开、增长打法" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-mint/60" />
+          <textarea value={d.focus} onChange={(e) => set({ focus: e.target.value })} rows={2} maxLength={400} placeholder="例如：独立开发者的新产品发布、收入公开、增长打法" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-accent/60" />
         </label>
         <div className="mt-4">
           <div className="flex items-center justify-between">
             <span className="text-xs text-muted">搜索（每条每轮调用一次）</span>
-            <button type="button" onClick={() => set({ queries: [...d.queries, { platform: "x", query: "" }] })} className="text-xs text-mint hover:underline">
+            <button type="button" onClick={() => set({ queries: [...d.queries, { platform: "x", query: "" }] })} className="text-xs text-accent hover:underline">
               + 加一条
             </button>
           </div>
           <ul className="mt-2 space-y-2">
             {d.queries.map((q, i) => (
               <li key={i} className="flex gap-2">
-                <select value={q.platform} onChange={(e) => setQuery(i, { platform: e.target.value as Platform })} aria-label="平台" className="rounded-lg border border-line bg-void px-2 py-2 text-sm outline-none focus:border-mint/60">
+                <select value={q.platform} onChange={(e) => setQuery(i, { platform: e.target.value as Platform })} aria-label="平台" className="rounded-lg border border-line bg-void px-2 py-2 text-sm outline-none focus:border-accent/60">
                   {platforms.map((p) => (
                     <option key={p} value={p}>
                       {platformLabel[p]}
                     </option>
                   ))}
                 </select>
-                <input value={q.query} onChange={(e) => setQuery(i, { query: e.target.value })} placeholder={queryHint[q.platform]} aria-label="搜索词" className="min-w-0 flex-1 rounded-lg border border-line bg-void px-3 py-2 font-mono text-xs outline-none focus:border-mint/60" />
-                <button type="button" onClick={() => set({ queries: d.queries.filter((_, j) => j !== i) })} aria-label="删除这条" className="rounded-lg px-2 text-muted hover:text-ember">
+                <input value={q.query} onChange={(e) => setQuery(i, { query: e.target.value })} placeholder={queryHint[q.platform]} aria-label="搜索词" className="min-w-0 flex-1 rounded-lg border border-line bg-void px-3 py-2 font-mono text-xs outline-none focus:border-accent/60" />
+                <button type="button" onClick={() => set({ queries: d.queries.filter((_, j) => j !== i) })} aria-label="删除这条" className="rounded-lg px-2 text-muted hover:text-down">
                   ✕
                 </button>
               </li>
@@ -165,7 +165,7 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="text-xs text-muted">扫描间隔</span>
-            <select value={d.intervalMin} onChange={(e) => set({ intervalMin: Number(e.target.value) })} className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-mint/60">
+            <select value={d.intervalMin} onChange={(e) => set({ intervalMin: Number(e.target.value) })} className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-accent/60">
               {intervals.map((m) => (
                 <option key={m} value={m}>
                   每 {m >= 60 ? `${m / 60} 小时` : `${m} 分钟`}
@@ -175,17 +175,17 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
           </label>
           <label className="block">
             <span className="text-xs text-muted">排除词（逗号分隔）</span>
-            <input value={d.exclude} onChange={(e) => set({ exclude: e.target.value })} placeholder="giveaway, 抽奖" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-mint/60" />
+            <input value={d.exclude} onChange={(e) => set({ exclude: e.target.value })} placeholder="giveaway, 抽奖" className="mt-1 w-full rounded-lg border border-line bg-void px-3 py-2 text-sm outline-none focus:border-accent/60" />
           </label>
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm text-soft">
-          <input type="checkbox" checked={d.enabled} onChange={(e) => set({ enabled: e.target.checked })} className="accent-mint" />
+          <input type="checkbox" checked={d.enabled} onChange={(e) => set({ enabled: e.target.checked })} className="accent-accent" />
           按间隔自动扫描
         </label>
-        {error ? <p className="mt-4 text-sm text-ember">{error}</p> : null}
+        {error ? <p className="mt-4 text-sm text-down">{error}</p> : null}
         <div className="mt-6 flex items-center justify-between gap-3">
           {d.id ? (
-            <button type="button" onClick={remove} className="text-sm text-muted hover:text-ember">
+            <button type="button" onClick={remove} className="text-sm text-muted hover:text-down">
               删除
             </button>
           ) : (
@@ -195,7 +195,7 @@ function Editor({ initial, token, onClose }: { initial: RadarDraft; token: strin
             <button type="button" onClick={onClose} className="rounded-lg border border-line px-4 py-2 text-sm text-soft hover:text-ink">
               取消
             </button>
-            <button type="submit" disabled={busy} className="rounded-lg bg-mint px-4 py-2 text-sm font-medium text-void hover:brightness-110 disabled:opacity-50">
+            <button type="submit" disabled={busy} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-void hover:brightness-110 disabled:opacity-50">
               {busy ? "保存中…" : "保存"}
             </button>
           </div>
@@ -225,12 +225,12 @@ function RadarCard({ r, now, token, ready, onEdit }: { r: RadarStatus; now: numb
   const last = r.lastScan;
   return (
     <li className="panel relative overflow-hidden p-5">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${r.color}, transparent)` }} />
-      {scanning ? <span aria-hidden className="absolute inset-x-0 top-0 h-px w-1/4 animate-scan-line" style={{ background: r.color, boxShadow: `0 0 12px ${r.color}` }} /> : null}
+      <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: r.color }} />
+      {scanning ? <span aria-hidden className="absolute inset-x-0 top-0 h-1 animate-pulse bg-ink/20" /> : null}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="flex items-center gap-2 text-lg font-semibold">
-            <span aria-hidden className="size-2.5 rounded-full" style={{ background: r.color, boxShadow: `0 0 12px ${r.color}` }} />
+            <span aria-hidden className="size-2.5 rounded-full" style={{ background: r.color }} />
             {r.name}
             {!r.enabled ? <span className="rounded-full bg-raised px-2 py-0.5 text-[11px] font-normal text-muted">已暂停</span> : null}
           </h3>
@@ -242,40 +242,40 @@ function RadarCard({ r, now, token, ready, onEdit }: { r: RadarStatus; now: numb
           </button>
         ) : null}
       </div>
-      <dl className="mt-4 grid grid-cols-3 gap-3 font-mono text-xs">
+      <dl className="mt-4 grid grid-cols-3 gap-3 text-[13px] tabular">
         <div>
-          <dt className="text-faint">话题</dt>
-          <dd className="mt-0.5 text-base text-ink">{r.topics}</dd>
+          <dt className="text-muted">话题</dt>
+          <dd className="mt-0.5 text-lg font-semibold text-ink">{r.topics}</dd>
         </div>
         <div>
-          <dt className="text-faint">每轮约</dt>
-          <dd className="mt-0.5 text-base text-ink">{usd(r.estCostMicro)}</dd>
+          <dt className="text-muted">每轮约</dt>
+          <dd className="mt-0.5 text-lg font-semibold text-ink">{usd(r.estCostMicro)}</dd>
         </div>
         <div>
-          <dt className="text-faint">每月约</dt>
-          <dd className="mt-0.5 text-base text-ink">{usd(monthlyCost(r.estCostMicro, r.intervalMin))}</dd>
+          <dt className="text-muted">每月约</dt>
+          <dd className="mt-0.5 text-lg font-semibold text-ink">{usd(monthlyCost(r.estCostMicro, r.intervalMin))}</dd>
         </div>
       </dl>
       <ul className="mt-4 flex flex-wrap gap-1.5">
         {r.queries.map((q, i) => (
-          <li key={i} className="flex max-w-full items-center gap-1.5 rounded-md border border-line bg-void/60 px-2 py-1 font-mono text-[11px] text-soft">
+          <li key={i} className="flex max-w-full items-center gap-1.5 rounded-md border border-line bg-raised px-2 py-1 font-mono text-[11px] text-soft">
             <span aria-hidden className={clsx("size-1.5 shrink-0 rounded-full", platformDot[q.platform])} />
             <span className="truncate">{q.platform === "reddit" ? `r/${q.query}` : q.query}</span>
           </li>
         ))}
       </ul>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs text-muted">
-        <span className="font-mono">
-          {scanning ? <span className="text-mint">扫描中…</span> : last ? `上一轮 ${ago(last.finishedAt, now)} · ${last.posts} 帖 → ${last.topics} 话题` : "还没扫过"}
+        <span className="tabular">
+          {scanning ? <span className="text-accent">扫描中…</span> : last ? `上一轮 ${ago(last.finishedAt, now)} · ${last.posts} 帖 → ${last.topics} 话题` : "还没扫过"}
           {!scanning && r.nextAt && r.enabled ? ` · 下一轮 ${until(r.nextAt, now)}` : ""}
         </span>
         {token && ready ? (
-          <button type="button" disabled={scanning} onClick={scan} className="rounded-lg border border-mint/40 px-3 py-1.5 text-mint hover:bg-mint/10 disabled:opacity-40">
+          <button type="button" disabled={scanning} onClick={scan} className="rounded-lg border border-accent/40 px-3 py-1.5 text-accent hover:bg-accent/10 disabled:opacity-40">
             ⟳ 立即扫描
           </button>
         ) : null}
       </div>
-      {msg ? <p className="mt-2 text-xs text-ember">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-down">{msg}</p> : null}
     </li>
   );
 }
@@ -288,7 +288,7 @@ export function RadarManager({ overview }: { overview: Overview }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {token ? (
           <div className="flex items-center gap-3 text-sm">
-            <span className="text-mint">● 已解锁编辑</span>
+            <span className="text-accent">● 已解锁编辑</span>
             <button type="button" onClick={() => writeToken("")} className="text-muted hover:text-ink">
               锁定
             </button>
@@ -299,7 +299,7 @@ export function RadarManager({ overview }: { overview: Overview }) {
           </div>
         )}
         {token ? (
-          <button type="button" onClick={() => setEditing(emptyDraft())} className="rounded-lg bg-mint px-4 py-2 text-sm font-medium text-void hover:brightness-110">
+          <button type="button" onClick={() => setEditing(emptyDraft())} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-void hover:brightness-110">
             + 新建关注面
           </button>
         ) : null}

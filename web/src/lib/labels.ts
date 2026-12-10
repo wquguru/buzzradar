@@ -18,17 +18,17 @@ export const momentumLabel: Record<Momentum, string> = {
 };
 
 export const momentumGlyph: Record<Momentum, string> = {
-  new: "✦",
+  new: "●",
   rising: "↑",
   steady: "→",
   cooling: "↓",
 };
 
 export const momentumTone: Record<Momentum, string> = {
-  new: "text-mint border-mint/40 bg-mint/10",
-  rising: "text-amber border-amber/40 bg-amber/10",
-  steady: "text-soft border-line-strong bg-raised",
-  cooling: "text-ice border-line bg-panel",
+  new: "text-accent bg-accent-soft",
+  rising: "text-up bg-up-soft",
+  steady: "text-soft bg-raised",
+  cooling: "text-down bg-down-soft",
 };
 
 export const platformLabel: Record<Platform, string> = {

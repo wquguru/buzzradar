@@ -1,103 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #050607;
-  --color-base: #0a0c0e;
-  --color-panel: #0f1215;
-  --color-raised: #151a1e;
-  --color-line: #1e252b;
-  --color-line-strong: #2b343c;
-  --color-ink: #eef3f1;
-  --color-soft: #b5c0bc;
-  --color-muted: #6f7b78;
-  --color-faint: #45504d;
-  --color-mint: #7cffb2;
-  --color-mint-deep: #2fd88a;
-  --color-pink: #ff7ad9;
-  --color-sky: #7ab8ff;
-  --color-amber: #ffc25c;
-  --color-ember: #ff6b5b;
-  --color-ice: #8fa3ad;
-  --color-x: #e7ecea;
-  --color-tiktok: #ff4f8b;
-  --color-reddit: #ff7a3d;
-  --color-youtube: #ff5050;
+  --color-void: #ffffff;
+  --color-subtle: #f6f7f9;
+  --color-panel: #ffffff;
+  --color-raised: #f2f4f7;
+  --color-line: #e7e9ee;
+  --color-line-strong: #d3d7de;
+  --color-ink: #0d1117;
+  --color-soft: #3b4250;
+  --color-muted: #697180;
+  --color-faint: #9ea5b0;
+  --color-accent: #1652f0;
+  --color-accent-strong: #0b3fc7;
+  --color-accent-soft: #edf2ff;
+  --color-up: #0b9a64;
+  --color-up-soft: #e7f6ef;
+  --color-down: #dc3e42;
+  --color-down-soft: #fdeceb;
+  --color-warm: #f05a14;
+  --color-warm-soft: #fff1e8;
+  --color-x: #0f1419;
+  --color-tiktok: #fe2c55;
+  --color-reddit: #ff4500;
+  --color-youtube: #ff0033;
 
   --font-sans: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --animate-sweep: sweep 6s linear infinite;
-  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-blink: blink 1.6s ease-in-out infinite;
-  --animate-scan-line: scan-line 3.2s ease-in-out infinite;
-  --animate-flash: flash 6s linear infinite;
-  --animate-marquee: marquee 70s linear infinite;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.05);
+  --shadow-lift: 0 4px 12px rgb(16 24 40 / 0.06), 0 12px 32px rgb(16 24 40 / 0.06);
 
-  @keyframes sweep {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @keyframes ping-slow {
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+  --animate-fade: fade 0.35s ease-out both;
+
+  @keyframes pulse-dot {
     0% {
       transform: scale(1);
-      opacity: 0.7;
+      opacity: 0.55;
     }
     80%,
     100% {
-      transform: scale(3.2);
+      transform: scale(2.6);
       opacity: 0;
     }
   }
-  @keyframes rise {
+  @keyframes fade {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(4px);
     }
     to {
       opacity: 1;
       transform: none;
     }
   }
-  @keyframes blink {
-    50% {
-      opacity: 0.25;
-    }
-  }
-  @keyframes flash {
-    0% {
-      opacity: 1;
-      transform: scale(1.9);
-    }
-    12% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    70%,
-    100% {
-      opacity: 0.55;
-      transform: scale(1);
-    }
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes scan-line {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(400%);
-    }
-  }
 }
 
 :root {
-  color-scheme: dark;
-  --glow-mint: 0 0 24px color-mix(in oklab, var(--color-mint) 45%, transparent);
+  color-scheme: light;
 }
 
 html,
@@ -111,58 +72,22 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   min-height: 100dvh;
-  background:
-    radial-gradient(1200px 600px at 75% -10%, color-mix(in oklab, var(--color-mint) 9%, transparent), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, color-mix(in oklab, var(--color-sky) 7%, transparent), transparent 60%),
-    var(--color-void);
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 75%);
-  z-index: 0;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-mint) 35%, transparent);
-  color: var(--color-ink);
-}
-
-.blip {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.sweep {
-  background: conic-gradient(from 0deg, transparent 0deg, transparent 290deg, color-mix(in oklab, var(--color-mint) 6%, transparent) 320deg, color-mix(in oklab, var(--color-mint) 32%, transparent) 359deg, color-mix(in oklab, var(--color-mint) 85%, transparent) 360deg);
-  mask-image: radial-gradient(circle, black 0%, black 69%, transparent 70%);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-.glow-text {
-  text-shadow: 0 0 18px color-mix(in oklab, currentColor 55%, transparent);
-}
-
 .panel {
-  background: linear-gradient(180deg, color-mix(in oklab, var(--color-panel) 92%, transparent), color-mix(in oklab, var(--color-base) 92%, transparent));
+  background: var(--color-panel);
   border: 1px solid var(--color-line);
-  border-radius: 18px;
-  backdrop-filter: blur(10px);
-}
-
-.hairline {
-  background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent);
-  height: 1px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
 }
 
 .no-scrollbar {

@@ -1,13 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chartPoints, geometryId, hash, layoutBlips, placeLabels, smoothPath, sparkPath } from "./geometry";
-import type { Topic } from "./types";
-
-function topic(id: string, radarId: string, score: number, posts = 5): Topic {
-  return {
-    id, radarId, score, posts, title: `话题 ${id}`, summary: "", angle: "", kind: "launch", heat: score, peakHeat: score, peakAt: 0,
-    authors: posts, platforms: {}, firstSeen: 0, lastSeen: 0, updatedAt: 0, momentum: "new", spark: [], top: [], radarName: radarId, radarColor: "#7cffb2",
-  };
-}
+import { chartPoints, geometryId, hash, smoothPath, sparkPath } from "./geometry";
 
 describe("hash", () => {
   it("is deterministic and in range", () => {
@@ -21,50 +13,14 @@ describe("hash", () => {
   });
 });
 
-describe("layoutBlips", () => {
-  const topics = [topic("a", "r1", 100, 20), topic("b", "r1", 50), topic("c", "r2", 10, 1)];
-  const blips = layoutBlips(topics, ["r1", "r2"], 600);
-
-  it("keeps every blip inside the scope", () => {
-    for (const b of blips) {
-      expect(Math.hypot(b.x - 300, b.y - 300)).toBeLessThan(300 - 18);
-    }
-  });
-
-  it("puts hotter topics closer to the center", () => {
-    const dist = (id: string) => {
-      const b = blips.find((x) => x.id === id)!;
-      return Math.hypot(b.x - 300, b.y - 300);
-    };
-    expect(dist("a")).toBeLessThan(dist("b"));
-    expect(dist("b")).toBeLessThan(dist("c"));
-  });
-
-  it("sizes by posts and places each radar in its own sector", () => {
-    const a = blips.find((b) => b.id === "a")!;
-    const c = blips.find((b) => b.id === "c")!;
-    expect(a.r).toBeGreaterThan(c.r);
-    const sector = (angle: number) => Math.floor((((angle + Math.PI / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / Math.PI);
-    expect(sector(a.angle)).toBe(0);
-    expect(sector(c.angle)).toBe(1);
-  });
-
-  it("skips labels that would collide", () => {
-    const crowded = [topic("x", "r1", 90), topic("y", "r1", 89)];
-    const placed = layoutBlips(crowded, ["r1"], 600).map((b, i) => ({ ...b, x: 200, y: 200 + i * 4 }));
-    const kept = placeLabels(placed, new Set(["x", "y"]), 300);
-    expect(kept.size).toBe(1);
-    expect(kept.has("x")).toBe(true);
-  });
-});
-
 describe("paths", () => {
   it("draws sparklines", () => {
     expect(sparkPath([], 100, 20)).toBe("");
-    expect(sparkPath([5], 100, 20).startsWith("M")).toBe(true);
+    expect(sparkPath([5], 100, 20)).toBe("M2.0,2.0 L98.0,2.0");
+    expect(sparkPath([0, 0], 100, 20)).toBe("M2.0,10.0 L98.0,10.0");
     const d = sparkPath([1, 2, 3], 100, 20);
     expect(d.split("L")).toHaveLength(3);
-    expect(d).toContain("M2.0,18.0");
+    expect(d).toContain("M2.0,12.7");
     expect(d).toContain("L98.0,2.0");
   });
 

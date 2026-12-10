@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { useState } from "react";
 
-export function CopyButton({ text, label = "复制", className }: { text: string; label?: string; className?: string }) {
+export function CopyButton({ text, label = "复制", className, primary }: { text: string; label?: string; className?: string; primary?: boolean }) {
   const [done, setDone] = useState(false);
   async function copy() {
     try {
@@ -19,8 +19,10 @@ export function CopyButton({ text, label = "复制", className }: { text: string
       type="button"
       onClick={copy}
       className={clsx(
-        "shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors",
-        done ? "border-mint/50 bg-mint/10 text-mint" : "border-line text-muted hover:border-line-strong hover:text-ink",
+        "shrink-0 rounded-lg font-medium transition-colors",
+        primary ? "px-4 py-2.5 text-[15px]" : "border px-2.5 py-1 text-xs",
+        primary && (done ? "bg-up text-white" : "bg-accent text-white hover:bg-accent-strong"),
+        !primary && (done ? "border-up/40 bg-up-soft text-up" : "border-line text-soft hover:border-line-strong hover:text-ink"),
         className,
       )}
     >

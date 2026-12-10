@@ -152,11 +152,12 @@ func seedTopic(ctx context.Context, st *store.Store, rng *rand.Rand, idx int, f 
 	}
 	id := "demo" + strconv.Itoa(idx)
 	final := score.TopicStats(posts, nowMs)
-	steps := max(f.ageH/3, 1)
+	steps := max(f.ageH, 2)
 	for s := 0; s <= steps; s++ {
 		at := first + int64(s)*(nowMs-first)/int64(steps)
 		frac := float64(s) / float64(steps)
-		heat := math.Round(final.Heat*heatAt(f.curve, frac)*100) / 100
+		wobble := 1 + 0.05*math.Sin(float64(s)*1.9+float64(idx))*frac*(1-frac)*4
+		heat := math.Round(final.Heat*heatAt(f.curve, frac)*wobble*100) / 100
 		cnt := max(int(float64(len(posts))*math.Min(1, 0.2+frac)), 1)
 		t := model.Topic{ID: id, RadarID: f.radar, Title: f.title, Summary: f.summary, Angle: f.angle, Kind: f.kind,
 			Heat: heat, Posts: int64(cnt), Authors: final.Authors, Platforms: final.Platforms, FirstSeen: first, LastSeen: at}
