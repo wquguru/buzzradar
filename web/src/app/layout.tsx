@@ -4,12 +4,18 @@ import { GeistSans } from "geist/font/sans";
 import { CommandPalette } from "@/components/CommandPalette";
 import { PlatformSprite } from "@/components/Icons";
 import { MobileTabs, SiteFooter, SiteHeader } from "@/components/Shell";
+import { siteBase, siteDescription, siteName, siteTagline } from "@/lib/site";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: { default: "爆点雷达 · 此刻正在爆的事", template: "%s · 爆点雷达" },
-  description: "自部署的社媒爆点雷达：每隔几小时扫一遍 X、TikTok、Reddit、YouTube，把正在爆的事归成话题，算出热度与势头，并给出可写角度。",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: await siteBase(),
+    title: { default: `爆点雷达 · ${siteTagline}`, template: "%s · 爆点雷达" },
+    description: siteDescription,
+    openGraph: { type: "website", siteName, locale: "zh_CN", title: `爆点雷达 · ${siteTagline}`, description: siteDescription },
+    twitter: { card: "summary_large_image", title: `爆点雷达 · ${siteTagline}`, description: siteDescription },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#050607",

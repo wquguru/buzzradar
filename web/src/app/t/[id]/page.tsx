@@ -9,6 +9,7 @@ import { PostItem } from "@/components/PostItem";
 import { getBoard, getOverview, getTopic } from "@/lib/api";
 import { ago, clock, compact } from "@/lib/format";
 import { momentumLabel, platformLabel } from "@/lib/labels";
+import { siteName } from "@/lib/site";
 import { growth } from "@/lib/trend";
 import type { TopicDetail } from "@/lib/types";
 
@@ -17,7 +18,15 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const d = await getTopic(id);
-  return { title: d?.topic.title ?? "话题", description: d?.topic.summary };
+  if (!d) return { title: "话题" };
+  const title = `${d.topic.title} · 爆点雷达`;
+  const description = d.topic.angle ? `${d.topic.summary} 可写角度：${d.topic.angle}` : d.topic.summary;
+  return {
+    title: d.topic.title,
+    description,
+    openGraph: { type: "article", siteName, locale: "zh_CN", title, description },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 function brief(d: TopicDetail): string {
