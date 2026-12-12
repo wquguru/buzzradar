@@ -1,0 +1,1 @@
+../../skill/buzzradar/SKILL.md

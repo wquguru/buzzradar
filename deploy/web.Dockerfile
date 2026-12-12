@@ -4,6 +4,8 @@ RUN npm install --global corepack@0.36.0 && corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
+RUN rm -f public/skill.md
+COPY --from=skill SKILL.md public/skill.md
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 

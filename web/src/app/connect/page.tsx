@@ -51,8 +51,8 @@ export default async function ConnectPage() {
         </Way>
 
         <Way n="02" title="Agent Skill" who="给 Claude Code、Codex、Cursor：让 Agent 替你找选题">
-          <p>把下面这句发给你的 Agent，它会装好 Skill，并把雷达地址记下来：</p>
-          <Code code={`请安装爆点雷达 Skill：把仓库里的 skill/buzzradar 复制到 ~/.claude/skills/buzzradar，雷达地址是 ${base}`} />
+          <p>把下面这句发给你的 Agent，它会从本站下载 Skill 装好，并把雷达地址记下来：</p>
+          <Code code={`请安装爆点雷达 Skill：下载 ${base}/skill.md，存成你的 skills 目录下的 buzzradar/SKILL.md（Claude Code 是 ~/.claude/skills/buzzradar/SKILL.md）。雷达地址是 ${base}，记下来，之后读雷达都用它。`} />
           <p className="mt-3">之后直接问「今天 AI 创作圈什么在爆？给我三个能写的角度」，Agent 会读雷达、挑话题、附上证据链接。</p>
         </Way>
 
